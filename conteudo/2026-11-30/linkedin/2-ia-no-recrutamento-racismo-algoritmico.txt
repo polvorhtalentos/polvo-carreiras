@@ -1,20 +1,24 @@
-Semanas antes de chegar até mim, ela tinha se candidatado pra mesma vaga pela plataforma da empresa e foi desclassificada pela ATS. Depois, foi aprovada pelo cliente no processo que eu conduzi.
+Stanford, Princeton e Universidade de Chicago. Estava lendo a Você RH deste mês e parei numa matéria sobre os riscos da IA no recrutamento, com pesquisas feitas por essas universidades. E, olha, tudo o que estava ali eu já vi acontecer, tanto como recrutador quanto como candidato.
 
-Vou contar direitinho, porque essa história ficou comigo.
+O estudo liderado por Stanford acompanhou 3,4 milhões de candidatos. Em 26% das candidaturas de pessoas negras, a IA que fazia a triagem era enviesada contra elas. Os pesquisadores calcularam que, se essas ferramentas fossem justas, umas 40 mil candidaturas de pessoas negras e asiáticas teriam avançado.
 
-A empresa procurou a agência pra essa posição e eu fui pro LinkedIn fazer hunting inclusivo, que é algo que eu faço sempre que posso. Encontrei uma profissional com tudo o que a vaga pedia, conversamos, ela seguiu no processo e o cliente aprovou. Só lá no fim a gente descobriu que ela já tinha aplicado pra mesma vaga semanas antes e tinha sido barrada pelo sistema. Ninguém chegou a ver o currículo dela.
+Tem um ponto que me pegou muito: quando várias empresas usam o mesmo sistema, quem é cortado numa vaga tende a ser cortado em todas. A rejeição vira regra, e a pessoa nem fica sabendo por quê.
 
-Eu já fiz alguns relatos aqui sobre racismo algorítmico no LinkedIn e nas ATS, e acompanho essa conversa em fóruns de RH faz um tempo. Então, quando abri a Você RH deste mês e vi a matéria "Os riscos quando a IA assume o recrutamento", li com muita atenção.
+Já nos testes de Princeton e da Universidade de Chicago, pedir pra IA "ser justa" não resolveu, e os modelos mais novos foram justamente os mais enviesados.
 
-Um estudo liderado por pesquisadores de Stanford acompanhou 3,4 milhões de candidatos. Em 26% das candidaturas de pessoas negras, a IA que fazia a triagem era enviesada contra elas. Os pesquisadores calcularam que, se essas ferramentas fossem justas, umas 40 mil candidaturas de pessoas negras e asiáticas teriam avançado.
+Lendo isso, eu lembrei na hora de uma história que vivi.
 
-Tem outro ponto que me pegou: quando muitas empresas usam o mesmo sistema, o candidato que é cortado numa vaga tende a ser cortado em todas. A rejeição deixa de ser coincidência e vira regra, e a pessoa nem fica sabendo por quê.
+Uma empresa procurou a agência pra uma vaga e eu fui pro LinkedIn fazer hunting inclusivo. Encontrei uma profissional com tudo o que a vaga pedia, conversamos, ela seguiu no processo e o cliente aprovou. Só no fim a gente descobriu que, semanas antes, ela já tinha se candidatado pra mesma vaga pela plataforma da empresa e tinha sido desclassificada pela ATS.
 
-E pedir pra IA "ser justa" não resolveu. Em testes de Princeton e da Universidade de Chicago, os modelos mais novos foram justamente os mais enviesados.
+A mesma pessoa, pra mesma vaga. Pelo sistema, ela ficou de fora. Quando alguém foi atrás e conversou com ela, foi aprovada.
 
-Gente, eu uso IA no RH e acho que ela ajuda muito, principalmente a ganhar tempo. Mas a minha regra é simples: a ferramenta organiza e quem decide é uma pessoa. E alguém precisa olhar de tempos em tempos quem está ficando de fora, separando por raça, gênero, idade e deficiência. Se ninguém olha, ninguém percebe.
+E eu sei bem como é estar do outro lado. Como candidato, também já passei por processo em que meu perfil não chegou a ser olhado por ninguém. Por isso eu já fiz relatos aqui sobre racismo algorítmico no LinkedIn e nas ATS, e acompanho essa conversa em fóruns de RH faz um tempo.
 
-Aquela profissional só entrou no processo porque alguém foi atrás dela. Fico pensando em quantas outras ficaram pelo caminho.
+Agora, quero deixar uma coisa clara: eu uso IA no RH e defendo o uso. Ela ajuda muito, principalmente a ganhar tempo e a organizar informação. O que eu aprendi é que não dá pra usar no automático. A IA aprende com o que já existe, e o que já existe tem viés. Então o nosso papel é ir na contramão disso.
+
+Na prática, isso quer dizer que a ferramenta organiza e quem decide é uma pessoa. Quer dizer olhar de tempos em tempos quem está ficando de fora, separando por raça, gênero, idade e deficiência. E quer dizer ir buscar as pessoas onde o funil não chega, como eu fiz naquela vaga.
+
+A IA pode ampliar muito o olhar do RH, desde que a gente use com consciência.
 
 E na sua empresa, alguém já parou pra ver quem a ATS está cortando?
 
