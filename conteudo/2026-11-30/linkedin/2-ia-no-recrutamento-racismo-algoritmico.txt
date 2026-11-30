@@ -1,0 +1,33 @@
+GANCHOS (escolha um):
+1. A ATS desclassificou. Semanas depois, eu encontrei a mesma profissional no LinkedIn e ela foi aprovada pelo cliente. Pra mesma vaga.
+2. 40 mil candidaturas de pessoas negras e asiáticas teriam avançado se as IAs de triagem fossem justas.
+3. Quanto mais avançado o modelo de IA, mais enviesada a triagem. Não fui eu que disse. Foi a ciência.
+
+TEXTO:
+A ATS desclassificou. Semanas depois, eu encontrei a mesma profissional no LinkedIn e ela foi aprovada pelo cliente. Pra mesma vaga.
+
+Conto como foi. Uma empresa procurou a agência pra uma posição que já estava aberta havia um tempo. Fiz hunting inclusivo pelo LinkedIn, encontrei uma profissional com o perfil, conduzi o processo e o cliente aprovou. Só depois descobrimos que ela já tinha se candidatado pela plataforma da empresa, semanas antes. E tinha sido eliminada pela ATS.
+
+Não faltou competência. Faltou alguém olhar.
+
+Eu já falei aqui sobre racismo algorítmico no LinkedIn e nas ATS, e acompanho esse debate em fóruns de RH. Agora a Você RH (out/nov 2026) trouxe a ciência que confirma o que muita gente sente na pele:
+
+📌 Um estudo liderado por Stanford acompanhou 3,4 milhões de candidatos. 15% das candidaturas de pessoas asiáticas e 26% das de pessoas negras foram pra vagas em que a IA de triagem era enviesada contra elas. Se fosse justa, 40 mil candidaturas teriam avançado.
+📌 Quando várias empresas usam a mesma ferramenta, a rejeição vira regra. Quem se candidata a 4 vagas que usam o mesmo sistema tem 10% de chance de ser rejeitado em todas.
+📌 Em testes de Princeton e da Universidade de Chicago, modelos de IA segregaram mais do que humanos. E os modelos mais avançados foram os mais enviesados.
+📌 Pedir pra IA "ser justa" não teve efeito relevante.
+
+Enquanto isso, 87% dos profissionais de RH no Brasil dizem que a IA ajuda a agilizar a triagem, e 80% planejam usar mais no próximo ano.
+
+Eu uso IA no RH todos os dias. Não sou contra. Mas aprendi que IA na triagem precisa de regra e de gente olhando:
+
+✅ Revise quem a ferramenta está cortando, por recorte de raça, gênero, idade e deficiência.
+✅ Não deixe a IA ser a última palavra. Ela organiza, a pessoa decide.
+✅ Tire da análise o que não tem a ver com a vaga.
+✅ Faça hunting ativo onde o funil não chega. Foi assim que eu encontrei aquela profissional.
+
+A IA pode ampliar o olhar do RH. Mas também pode estreitar, sem ninguém perceber.
+
+Quantas pessoas a sua ATS já eliminou sem que ninguém olhasse?
+
+#DiversidadeEInclusão #Recrutamento #IA
