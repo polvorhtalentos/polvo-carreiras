@@ -1,6 +1,6 @@
 {
   "empresa": "Grupo TAGG",
-  "atualizado_em": "2026-11-25T00:00:00.000Z",
+  "atualizado_em": "2026-12-03T00:00:00.000Z",
   "vagas": [
     {
       "id": "analista-de-dados",
@@ -11,7 +11,7 @@
       "modelo": "Presencial",
       "regime": "CLT",
       "faixa": "R$ 5.500",
-      "resumo": "",
+      "resumo": "Ter conhecimento em sistemas de monitoramento de Trade Marketing ( Trade Force, Involves, PDV Action...)",
       "descricao": [
         "• Desenvolver e manter dashboards e relatórios gerenciais;",
         "• Estruturar bases de dados e automatizar processos analíticos;",
@@ -27,7 +27,8 @@
         "• Automatizar relatórios e processos utilizando ferramentas de BI;",
         "• Atuar em projetos de inteligência de dados e transformação digital;",
         "• Apoiar definição de estratégias através de análises preditivas e diagnósticas;",
-        "• Treinar usuários e apoiar áreas na interpretação de indicadores."
+        "• Treinar usuários e apoiar áreas na interpretação de indicadores.",
+        "Ter conhecimento em sistemas de monitoramento de Trade Marketing ( Trade Force, Involves, PDV Action...)"
       ],
       "atividades": [],
       "requisitos": [
