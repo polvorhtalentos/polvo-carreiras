@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<!-- Capa de Reels branca (1080×1920). Texto e logo dentro do recorte 3:4 do grid: x 90–990, y 330–1590. -->
+<style>
+:root{--branco:#FFFFFF;--lilas-claro:#ECE8F8;--lilas:#9C90D4;--lilas-esc:#6E61A8;--tinta:#13111B;--texto2:#5F5A70;--linha:#DCD6F0;--lar:#F2A13A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--branco)}
+body{font-family:Montserrat,sans-serif;color:var(--tinta);-webkit-font-smoothing:antialiased}
+#c{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--branco)}
+.blob{position:absolute;right:-300px;top:120px;width:1000px;height:1000px;border-radius:50%;background:radial-gradient(circle,var(--lilas-claro) 0%,rgba(236,232,248,0) 68%)}
+.blob2{position:absolute;left:-340px;bottom:80px;width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,#F3F0FB 0%,rgba(243,240,251,0) 68%)}
+.pontos{position:absolute;right:90px;top:470px;width:250px;height:250px;background-image:radial-gradient(var(--linha) 3.5px,transparent 4px);background-size:32px 32px}
+.tri{position:absolute;right:-60px;bottom:250px;width:420px;opacity:.12;fill:var(--lilas)}
+.logo{position:absolute;left:90px;top:330px;font-weight:900;font-size:42px;letter-spacing:.35em;color:var(--lilas-esc);display:flex;align-items:baseline;line-height:1}
+.logo svg{height:.7em;width:.8em;margin-right:.35em;fill:currentColor}
+.pill{position:absolute;right:90px;top:320px;border-radius:60px;border:3px solid var(--lilas);color:var(--lilas-esc);padding:10px 26px;font-weight:800;font-size:28px;letter-spacing:.14em}
+.txt{position:absolute;left:90px;right:90px;top:640px}
+.label{font-weight:800;font-size:32px;letter-spacing:.22em;color:var(--lilas-esc);margin-bottom:30px}
+h1{font-weight:900;font-size:118px;line-height:1.0;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--lilas-esc);position:relative;white-space:nowrap}
+h1 em::after{content:'';position:absolute;left:0;right:0;bottom:6px;height:18px;background:var(--lilas-claro);z-index:-1}
+.chips{display:flex;flex-wrap:wrap;gap:16px;margin-top:56px}
+.chips span{border-radius:60px;background:var(--lilas-claro);color:var(--lilas-esc);padding:14px 28px;font-weight:800;font-size:28px;letter-spacing:.1em}
+.rodape{position:absolute;left:90px;right:90px;top:1520px;display:flex;align-items:center;gap:24px}
+.rodape i{flex:1;height:3px;background:var(--linha);border-radius:3px}
+.rodape span{font-weight:800;font-size:28px;letter-spacing:.12em;color:var(--texto2)}
+</style></head>
+<body><div id="c">
+ <div class="blob"></div><div class="blob2"></div><div class="pontos"></div>
+ <svg class="tri" viewBox="0 0 100 88"><path d="M0 0H100L50 88Z"/></svg>
+ <div class="logo"><svg viewBox="0 0 100 88" style="display:none"></svg>POL<svg viewBox="0 0 100 88" style="margin:0 .12em -.02em"><path d="M0 0H100L50 88Z"/></svg>O</div>
+ <div class="pill">REEL</div>
+ <div class="txt">
+  <div class="label">LIDERANÇA NA PRÁTICA</div>
+  <h1>Liderar não é se perder na <em>operação</em></h1>
+  <div class="chips"><span>RENTABILIDADE</span><span>CLIENTE</span><span>DIRETORIAS</span><span>VISÃO MACRO</span></div>
+ </div>
+ <div class="rodape"><span>BRUNO MAGALHÃES · POLVO RH</span><i></i></div>
+</div>
+<script>document.fonts.ready.then(()=>{const r=document.querySelector('.txt').getBoundingClientRect();window.__ok=r.bottom<=1490;window.__ready=true})</script>
+</body></html>

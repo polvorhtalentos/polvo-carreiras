@@ -1,0 +1,187 @@
+{
+  "produzido_em": "2026-12-05",
+  "fuso": "America/Sao_Paulo",
+  "status": "proposta; temas 1 a 10 aprovados pelo Bruno em 05/12; agenda aguardando aprovação",
+  "itens": [
+    {
+      "tema": 6,
+      "tipo": "carrossel",
+      "quando": "2026-12-07T12:10:00",
+      "capa": 1
+    },
+    {
+      "tema": 6,
+      "tipo": "stories",
+      "quando": "2026-12-07T19:10:00",
+      "capa": 1
+    },
+    {
+      "tema": 5,
+      "tipo": "carrossel",
+      "quando": "2026-12-08T12:10:00",
+      "capa": 2
+    },
+    {
+      "tema": 6,
+      "tipo": "reels",
+      "quando": "2026-12-08T18:40:00",
+      "capa": 1
+    },
+    {
+      "tema": 5,
+      "tipo": "stories",
+      "quando": "2026-12-08T19:10:00",
+      "capa": 2
+    },
+    {
+      "tema": 5,
+      "tipo": "reels",
+      "quando": "2026-12-09T18:40:00",
+      "capa": 2
+    },
+    {
+      "tema": 7,
+      "tipo": "carrossel",
+      "quando": "2026-12-11T12:10:00",
+      "capa": 3
+    },
+    {
+      "tema": 7,
+      "tipo": "stories",
+      "quando": "2026-12-11T19:10:00",
+      "capa": 3
+    },
+    {
+      "tema": 3,
+      "tipo": "carrossel",
+      "quando": "2026-12-12T12:10:00",
+      "capa": 1
+    },
+    {
+      "tema": 7,
+      "tipo": "reels",
+      "quando": "2026-12-12T18:40:00",
+      "capa": 3
+    },
+    {
+      "tema": 3,
+      "tipo": "stories",
+      "quando": "2026-12-12T19:10:00",
+      "capa": 1
+    },
+    {
+      "tema": 2,
+      "tipo": "carrossel",
+      "quando": "2026-12-14T12:10:00",
+      "capa": 2
+    },
+    {
+      "tema": 3,
+      "tipo": "reels",
+      "quando": "2026-12-14T18:40:00",
+      "capa": 1
+    },
+    {
+      "tema": 2,
+      "tipo": "stories",
+      "quando": "2026-12-14T19:10:00",
+      "capa": 2
+    },
+    {
+      "tema": 1,
+      "tipo": "carrossel",
+      "quando": "2026-12-15T12:10:00",
+      "capa": 3
+    },
+    {
+      "tema": 2,
+      "tipo": "reels",
+      "quando": "2026-12-15T18:40:00",
+      "capa": 2
+    },
+    {
+      "tema": 1,
+      "tipo": "stories",
+      "quando": "2026-12-15T19:10:00",
+      "capa": 3
+    },
+    {
+      "tema": 10,
+      "tipo": "carrossel",
+      "quando": "2026-12-16T12:10:00",
+      "capa": 1
+    },
+    {
+      "tema": 1,
+      "tipo": "reels",
+      "quando": "2026-12-16T18:40:00",
+      "capa": 3
+    },
+    {
+      "tema": 10,
+      "tipo": "stories",
+      "quando": "2026-12-16T19:10:00",
+      "capa": 1
+    },
+    {
+      "tema": 4,
+      "tipo": "carrossel",
+      "quando": "2026-12-17T12:10:00",
+      "capa": 2
+    },
+    {
+      "tema": 10,
+      "tipo": "reels",
+      "quando": "2026-12-17T18:40:00",
+      "capa": 1
+    },
+    {
+      "tema": 4,
+      "tipo": "stories",
+      "quando": "2026-12-17T19:10:00",
+      "capa": 2
+    },
+    {
+      "tema": 8,
+      "tipo": "carrossel",
+      "quando": "2026-12-18T12:10:00",
+      "capa": 3
+    },
+    {
+      "tema": 4,
+      "tipo": "reels",
+      "quando": "2026-12-18T18:40:00",
+      "capa": 2
+    },
+    {
+      "tema": 8,
+      "tipo": "stories",
+      "quando": "2026-12-18T19:10:00",
+      "capa": 3
+    },
+    {
+      "tema": 9,
+      "tipo": "carrossel",
+      "quando": "2026-12-19T12:10:00",
+      "capa": 1
+    },
+    {
+      "tema": 8,
+      "tipo": "reels",
+      "quando": "2026-12-19T18:40:00",
+      "capa": 3
+    },
+    {
+      "tema": 9,
+      "tipo": "stories",
+      "quando": "2026-12-19T19:10:00",
+      "capa": 1
+    },
+    {
+      "tema": 9,
+      "tipo": "reels",
+      "quando": "2026-12-21T18:40:00",
+      "capa": 1
+    }
+  ]
+}
