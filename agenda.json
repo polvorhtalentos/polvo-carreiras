@@ -1,0 +1,15 @@
+{
+  "fuso": "America/Sao_Paulo",
+  "como_ler": "status 'pronto' = liberado pelo Bruno para agendar em 'publicar_em'; 'teste' ou 'aguardando' = não agendar",
+  "reels": [
+    {
+      "id": "reel-07",
+      "titulo": "E se o problema não for você?",
+      "status": "teste",
+      "publicar_em": null,
+      "video": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/reels/reel-07-e-se-o-problema-nao-for-voce.mp4",
+      "capa": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/reels/reel-07-e-se-o-problema-nao-for-voce-capa.jpg",
+      "legenda": "E se o problema não for você?\n\nMuita gente preta sai de um processo seletivo achando que não é boa o suficiente pra vaga.\n\nSó que existe critério que já nasce pra cortar. Ele barra o acesso antes de alguém olhar o que você sabe fazer.\n\nVocê já desconfiou de um critério de vaga? Me conta aqui nos comentários.\n\nTrecho da minha conversa no MelaninaCast.\n\nBruno Magalhães | HR Business Partner | R&S, D&I, DHO e People Analytics\n\n#RecrutamentoeSeleção #DiversidadeeInclusão #Carreira"
+    }
+  ]
+}
