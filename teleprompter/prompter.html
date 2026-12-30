@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8"><title>Quadros do teleprompter</title><style>
+@font-face{font-family:Montserrat;font-weight:100 900;src:url(fontes/montserrat-latin-wght-normal.woff2)}
+*{box-sizing:border-box;margin:0}body{width:1200px;height:800px;overflow:hidden;background:#1D1B22;color:#fff;font-family:Montserrat;font-weight:600;letter-spacing:-.02em}
+div{position:absolute}#txt{left:120px;width:1040px;font-size:104px;line-height:134px}#txt p{margin-bottom:34px}#txt span.v{color:#7D70B0}
+#tri{left:30px;top:246px}#bar{left:0;bottom:0;height:16px;background:#00B8A0}
+#cap{inset:0;background:#1D1B22;padding:90px;font-size:92px;line-height:1.15}#num{position:absolute;right:90px;bottom:60px;font-size:330px;line-height:1;color:#00B8A0}
+#mini{right:0;top:0;width:190px;height:190px;background:#00B8A0;color:#1D1B22;font-size:130px;display:flex;align-items:center;justify-content:center}
+</style><body><div id="txt"></div><svg id="tri" style="position:absolute" width="62" height="55" viewBox="0 0 113 100"><path d="M0 0H113L56.5 100Z" fill="#00B8A0"/></svg><div id="bar"></div><div id="mini"></div><div id="cap"><b id="msg" style="font-weight:500"></b><span id="num"></span></div>
+<script>
+// tempo 0 = primeiro quadro do motion. Antes dele há PRE segundos de contagem.
+const PRE=12,POS=4,ALVO=274;let pts=[],R,W=[];const $=i=>document.getElementById(i);
+function preparar(r){R=r;$('txt').innerHTML='';W=[];
+ for(const f of r.falas){const p=document.createElement('p');$('txt').append(p);const ws=f.texto.split(' '),tot=f.texto.length;let n=0;
+  ws.forEach((w,i)=>{const s=document.createElement('span');s.textContent=w;p.append(s,' ');n+=w.length+1;W.push({s,fim:f.t+f.d*Math.min(1,n/tot),ini:f.t+f.d*(n-w.length-1)/tot})})}
+ const L=[];for(const w of W){const y=w.s.offsetTop+67,u=L[L.length-1];if(u&&Math.abs(u.y-y)<9)u.b=w.fim;else L.push({y,a:w.ini,b:w.fim})}
+ pts=L.map(l=>[(l.a+l.b)/2,l.y]);return r.duracao+PRE+POS}
+function render(q){const t=q-PRE;let y=pts[0][1];const n=pts.length;if(t>=pts[n-1][0])y=pts[n-1][1];else for(let i=0;i<n-1;i++)if(t>=pts[i][0]&&t<pts[i+1][0])y=pts[i][1]+(pts[i+1][1]-pts[i][1])*(t-pts[i][0])/(pts[i+1][0]-pts[i][0]);
+ $('txt').style.top=ALVO-y+'px';for(const w of W)w.s.className=t>w.fim?'v':'';
+ $('bar').style.width=1200*Math.max(0,Math.min(1,t/R.duracao))+'px';
+ const fim=t>=R.duracao,ini=t<-4;$('cap').style.display=fim||ini?'block':'none';$('msg').textContent=fim?'Pronto! Pode parar de gravar.':'Abra a câmera e comece a gravar';$('num').textContent=ini?Math.ceil(-t):'';
+ $('mini').style.display=t<0&&!ini?'flex':'none';$('mini').textContent=Math.ceil(-t)}
+</script></body></html>

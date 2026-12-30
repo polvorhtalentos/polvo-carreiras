@@ -1,0 +1,122 @@
+{
+ "id": "mapa-da-recolocacao",
+ "titulo": "Mapa da Recolocação em 7 dias",
+ "duracao": 71.36,
+ "falas": [
+  {
+   "t": 0.3,
+   "d": 2.82,
+   "texto": "Tá buscando vaga, e sente que ninguém vê o seu perfil?"
+  },
+  {
+   "t": 4.42,
+   "d": 2.46,
+   "texto": "Esse é o Mapa da Recolocação, em sete dias."
+  },
+  {
+   "t": 8.43,
+   "d": 0.62,
+   "texto": "Dia um."
+  },
+  {
+   "t": 9.33,
+   "d": 4.02,
+   "texto": "Escreva em uma frase o cargo, a área e o tipo de empresa que você procura."
+  },
+  {
+   "t": 14.9,
+   "d": 0.79,
+   "texto": "Dia dois."
+  },
+  {
+   "t": 15.97,
+   "d": 2.38,
+   "texto": "Leia dez vagas antes de se candidatar."
+  },
+  {
+   "t": 18.55,
+   "d": 3.59,
+   "texto": "Marque as palavras que se repetem. É isso que o mercado está pedindo."
+  },
+  {
+   "t": 23.74,
+   "d": 0.77,
+   "texto": "Dia três."
+  },
+  {
+   "t": 24.79,
+   "d": 1.19,
+   "texto": "Arrume o seu perfil."
+  },
+  {
+   "t": 26.18,
+   "d": 4.7,
+   "texto": "Foto clara, título com o cargo que você busca, e um \"Sobre\" que conta a sua história com prova."
+  },
+  {
+   "t": 32.43,
+   "d": 0.85,
+   "texto": "Dia quatro."
+  },
+  {
+   "t": 33.56,
+   "d": 2.08,
+   "texto": "No currículo, troque tarefa por entrega."
+  },
+  {
+   "t": 35.84,
+   "d": 2.13,
+   "texto": "O que você fez, como fez, e o que mudou."
+  },
+  {
+   "t": 39.57,
+   "d": 0.83,
+   "texto": "Dia cinco."
+  },
+  {
+   "t": 40.68,
+   "d": 4.06,
+   "texto": "Escolha dez empresas pra acompanhar, e movimente a sua rede com intenção."
+  },
+  {
+   "t": 46.29,
+   "d": 0.75,
+   "texto": "Dia seis."
+  },
+  {
+   "t": 47.32,
+   "d": 2.19,
+   "texto": "Prepare três histórias pra entrevista."
+  },
+  {
+   "t": 49.71,
+   "d": 2.13,
+   "texto": "Cada uma com cena, ação e resultado."
+  },
+  {
+   "t": 53.44,
+   "d": 0.85,
+   "texto": "Dia sete."
+  },
+  {
+   "t": 54.57,
+   "d": 3.2,
+   "texto": "Anote onde você se candidatou, quem respondeu e o que travou."
+  },
+  {
+   "t": 57.97,
+   "d": 1.68,
+   "texto": "É assim que a busca vira processo."
+  },
+  {
+   "t": 61.45,
+   "d": 2.17,
+   "texto": "Salva esse mapa pra sua próxima vaga."
+  },
+  {
+   "t": 65.42,
+   "d": 3.34,
+   "texto": "E se você quer esse caminho feito pro seu momento, comenta MAPA."
+  }
+ ]
+}

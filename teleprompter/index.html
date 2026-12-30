@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Teleprompter POLVO</title>
+<meta name="claude:search" content="Teleprompter da POLVO RH em português. A pessoa escolhe um motion, ajusta a velocidade e abre o roteiro numa janela flutuante (picture-in-picture) pra ler enquanto grava com a câmera do celular. Fundo lilás, vídeo preto com letras brancas grandes. Também chamado de prompter ou TP.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(fontes/montserrat-latin-wght-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:100 900;font-display:swap;src:url(fontes/nunito-latin-wght-normal.woff2)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#F5F5F2;color:#1D1B22;color-scheme:light;font:17px/1.5 Nunito,sans-serif;overflow-x:clip}
+h1,h2,button,select,b{font-family:Montserrat,sans-serif;letter-spacing:-.02em}
+h1,h2{font-weight:500;line-height:1.1;margin:0}h1{font-size:36px}h2{font-size:26px;margin-bottom:18px}
+.band{padding:28px max(16px,calc(50vw - 360px))}#topo{background:#7D70B0;color:#fff}
+label{display:block;font-weight:700;margin:20px 0 8px}
+select{width:100%;height:52px;border:0;border-radius:14px;padding:0 14px;font-size:17px;font-weight:500;background:#fff;color:#1D1B22}
+video{display:block;width:100%;aspect-ratio:3/2;background:#1D1B22;border-radius:24px;margin-top:18px}
+button{min-height:52px;border:0;border-radius:14px;font-size:17px;font-weight:600;cursor:pointer;background:#fff;color:#1D1B22;padding:0 18px}
+button:disabled{cursor:wait}:focus-visible{outline:3px solid #1D1B22;outline-offset:3px}
+#abrir{width:100%;min-height:68px;font-size:20px;background:#00B8A0;margin-top:18px}
+.vel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.vel button{padding:0}
+[aria-pressed=true]{background:#1D1B22!important;color:#fff!important}
+#aviso{margin:14px 0 0;font-weight:700;min-height:1.5em}
+.apar{display:flex;gap:10px;margin-bottom:22px}ol{margin:0;padding-left:1.5em}li{padding:0 0 12px 6px}li::marker{font-family:Montserrat;font-weight:600}
+.nota{background:#fff;border-radius:24px;padding:20px 22px;margin:14px 0 0}
+#texto p{margin:0 0 12px;font-size:19px}#baixar{background:#1D1B22;color:#fff}
+footer img{height:22px;display:block}
+</style></head><body>
+<header class="band" id="topo"><h1>Teleprompter</h1>
+<label for="motion">Motion</label><select id="motion"></select>
+<video id="v" playsinline muted controls></video>
+<button id="abrir" disabled>Carregando roteiro…</button><p id="aviso" role="status"></p>
+<label id="lv">Velocidade</label><div class="vel" role="group" aria-labelledby="lv"></div></header>
+<section class="band"><h2>Como gravar</h2>
+<div class="apar" role="group" aria-label="Seu celular"><button data-ap="ios">iPhone</button><button data-ap="and">Android</button></div>
+<ol id="passos"></ol>
+<div class="nota">Em <b>1x</b> a leitura fica no tempo exato do motion. Se gravar em outra velocidade, o vídeo precisa ser ajustado à sua fala depois.</div></section>
+<section class="band" id="salvar"><h2>Guardar no celular</h2><p style="margin-top:0">Se a janela não abrir por aqui, salve o vídeo do teleprompter e abra por um aplicativo de vídeo que tenha janela flutuante.</p><button id="baixar">Salvar vídeo</button></section>
+<section class="band" id="texto"><h2>Roteiro completo</h2><div></div></section>
+<footer class="band"><img src="logo.svg" alt="POLVO RH"></footer>
+<script>{
+// Pra incluir um motion novo: gere o vídeo com gerar.js e acrescente o id aqui, o mais novo primeiro.
+const MOTIONS=[{id:'mapa-da-recolocacao',titulo:'Mapa da Recolocação em 7 dias'}];
+const $=i=>document.getElementById(i),v=$('v'),av=t=>$('aviso').textContent=t;let blob,vel=1,url;
+const ler=(k,p)=>{try{return localStorage.getItem(k)||p}catch{return p}},gravar=(k,x)=>{try{localStorage.setItem(k,x)}catch{}};
+MOTIONS.forEach(m=>$('motion').add(new Option(m.titulo,m.id)));
+const velocidade=x=>{vel=x;v.defaultPlaybackRate=v.playbackRate=x;document.querySelectorAll('.vel button').forEach(b=>b.setAttribute('aria-pressed',+b.value===x));gravar('tp-vel',x)};
+[.8,.9,1,1.1].forEach(x=>{const b=document.createElement('button');b.value=x;b.textContent=String(x).replace('.',',')+'x';b.onclick=()=>velocidade(x);document.querySelector('.vel').append(b)});
+const PASSOS={ios:['Toque em “Abrir janela flutuante”. O texto vira uma janelinha.','Vá pra tela de início e abra a Câmera no modo Vídeo. A contagem dá 12 segundos pra isso.','Arraste a janela pra perto da lente e aumente com dois dedos.','Comece a gravar antes do zero e leia a linha do triângulo.'],
+and:['Abra esta página no Chrome e toque em “Abrir janela flutuante”.','Volte pra tela inicial e abra a Câmera no modo Vídeo. A contagem dá 12 segundos pra isso.','Arraste a janela pra perto da lente. Em muitos aparelhos, dois toques ou dois dedos aumentam.','Comece a gravar antes do zero e leia a linha do triângulo.']};
+const aparelho=a=>{document.querySelectorAll('[data-ap]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ap===a));$('passos').replaceChildren(...PASSOS[a].map(t=>{const l=document.createElement('li');l.textContent=t;return l}))};
+document.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>aparelho(b.dataset.ap));
+async function carregar(id){$('abrir').disabled=true;$('abrir').textContent='Carregando roteiro…';av('');blob=null;
+ try{const [r,f]=await Promise.all([fetch(`roteiros/${id}.json`),fetch(`videos/${id}.mp4`)]);if(!r.ok||!f.ok)throw 0;const j=await r.json(),b=new Blob([await f.arrayBuffer()],{type:'video/mp4'});if($('motion').value!==id)return;
+ blob=b;if(url)URL.revokeObjectURL(url);v.src=url=URL.createObjectURL(b);velocidade(vel);
+ document.querySelector('#texto div').replaceChildren(...j.falas.map(x=>{const p=document.createElement('p');p.textContent=x.texto;return p}));
+ $('abrir').disabled=false;$('abrir').textContent='Abrir janela flutuante'}catch{av('Não consegui carregar. Confira a internet e recarregue a página.')}}
+$('motion').onchange=e=>carregar(e.target.value);
+$('abrir').onclick=async()=>{av('');v.currentTime=0;v.playbackRate=vel;const tocar=v.play();
+ try{if(v.requestPictureInPicture&&document.pictureInPictureEnabled)await v.requestPictureInPicture();
+  else if(v.webkitSupportsPresentationMode?.('picture-in-picture'))v.webkitSetPresentationMode('picture-in-picture');else throw 0;
+  await tocar;av('Janela aberta. Agora vá pra câmera.')}
+ catch{v.pause();v.currentTime=0;av('Este aplicativo bloqueou a janela flutuante. Abra a página no Safari ou no Chrome.')}};
+$('salvar').hidden=true;
+(async()=>{const d=await window.claude?.use?.('downloads');if(!d)return;$('salvar').hidden=false;$('baixar').onclick=async()=>{if(blob)try{await d.save({filename:`teleprompter-${$('motion').value}.mp4`,data:blob})}catch{av('O vídeo não foi salvo.')}}})();
+aparelho(/Android/i.test(navigator.userAgent)?'and':'ios');velocidade(+ler('tp-vel',1)||1);carregar(MOTIONS[0].id);
+}</script></body></html>
