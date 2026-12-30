@@ -15,3 +15,7 @@ As vagas vêm do arquivo `vagas.json`, gerado pelo POLVO Recruiter (tela Vagas �
 ## Ativação (uma vez só)
 
 A primeira candidatura enviada dispara um e-mail da FormSubmit para `polvorh.talentos@gmail.com` pedindo ativação. Clique em **Activate Form**. Depois disso, as candidaturas chegam direto.
+
+## App da mentoria
+
+A pasta `mentoria/` tem o app POLVO RH Mentoria. Instruções em [`mentoria/LEIAME.md`](mentoria/LEIAME.md).
