@@ -1,6 +1,6 @@
 # Teleprompter POLVO
 
-Página que abre o roteiro de cada motion numa janela flutuante, por cima da câmera do celular.
+Página pra ler o roteiro de cada motion em tela cheia, com o gravador de áudio do celular rodando por trás. Também abre numa janela flutuante.
 
 Pra incluir um motion novo:
 

@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Teleprompter POLVO</title>
-<meta name="claude:search" content="Teleprompter da POLVO RH em português. A pessoa escolhe um motion, ajusta a velocidade e abre o roteiro numa janela flutuante (picture-in-picture) pra ler enquanto grava com a câmera do celular. Fundo lilás, vídeo preto com letras brancas grandes. Também chamado de prompter ou TP.">
+<meta name="claude:search" content="Teleprompter da POLVO RH em português. A pessoa escolhe um motion, ajusta a velocidade e lê o roteiro rolando em tela cheia enquanto o gravador de áudio do celular grava. Também abre numa janela flutuante. Fundo lilás, vídeo preto com letras brancas grandes. Também chamado de prompter ou TP.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(fontes/montserrat-latin-wght-normal.woff2)}
@@ -11,54 +11,78 @@ h1,h2{font-weight:500;line-height:1.1;margin:0}h1{font-size:36px}h2{font-size:26
 .band{padding:28px max(16px,calc(50vw - 360px))}#topo{background:#7D70B0;color:#fff}
 label{display:block;font-weight:700;margin:20px 0 8px}
 select{width:100%;height:52px;border:0;border-radius:14px;padding:0 14px;font-size:17px;font-weight:500;background:#fff;color:#1D1B22}
-video{display:block;width:100%;aspect-ratio:3/2;background:#1D1B22;border-radius:24px;margin-top:18px}
+video{display:block;width:100%;aspect-ratio:3/2;background:#1D1B22;border-radius:24px;margin:0}
 button{min-height:52px;border:0;border-radius:14px;font-size:17px;font-weight:600;cursor:pointer;background:#fff;color:#1D1B22;padding:0 18px}
 button:disabled{cursor:wait}:focus-visible{outline:3px solid #1D1B22;outline-offset:3px}
 #abrir{width:100%;min-height:68px;font-size:20px;background:#00B8A0;margin-top:18px}
 .vel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.vel button{padding:0}
 [aria-pressed=true]{background:#1D1B22!important;color:#fff!important}
 #aviso{margin:14px 0 0;font-weight:700;min-height:1.5em}
-.apar{display:flex;gap:10px;margin-bottom:22px}ol{margin:0;padding-left:1.5em}li{padding:0 0 12px 6px}li::marker{font-family:Montserrat;font-weight:600}
+ol{margin:0;padding-left:1.5em}li{padding:0 0 12px 6px}li::marker{font-family:Montserrat;font-weight:600}
 .nota{background:#fff;border-radius:24px;padding:20px 22px;margin:14px 0 0}
 #texto p{margin:0 0 12px;font-size:19px}#baixar{background:#1D1B22;color:#fff}
 footer img{height:22px;display:block}
+#janela{width:100%;margin-top:12px}
+#leitor{position:fixed;inset:0;background:#1D1B22;color:#fff;display:none;overflow:hidden;z-index:9;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#leitor.on{display:block}#rola{position:absolute;left:58px;right:18px;top:0;font:600 var(--f,38px)/1.32 Montserrat,sans-serif;letter-spacing:-.02em;will-change:transform}
+#rola p{margin:0 0 .45em}#rola .v{color:#7D70B0}#seta{position:absolute;left:16px;top:32%;width:30px}
+#conta{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;background:#1D1B22;font:600 min(46vw,260px)/1 Montserrat,sans-serif;color:#00B8A0}
+#conta.txt{font-size:34px;color:#fff;font-weight:500;line-height:1.3;padding:30px}
+#barra{position:absolute;left:0;bottom:0;height:6px;background:#00B8A0}
+#ctl{position:absolute;left:12px;right:12px;bottom:22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#ctl button{padding:0;font-size:15px;min-height:48px}
+#leitor.tocando #ctl{display:none}
 </style></head><body>
 <header class="band" id="topo"><h1>Teleprompter</h1>
 <label for="motion">Motion</label><select id="motion"></select>
-<video id="v" playsinline muted controls></video>
 <button id="abrir" disabled>Carregando roteiro…</button><p id="aviso" role="status"></p>
 <label id="lv">Velocidade</label><div class="vel" role="group" aria-labelledby="lv"></div></header>
-<section class="band"><h2>Como gravar</h2>
-<div class="apar" role="group" aria-label="Seu celular"><button data-ap="ios">iPhone</button><button data-ap="and">Android</button></div>
-<ol id="passos"></ol>
-<div class="nota">Em <b>1x</b> a leitura fica no tempo exato do motion. Se gravar em outra velocidade, o vídeo precisa ser ajustado à sua fala depois.</div></section>
+<section class="band"><h2>Como gravar o áudio</h2><ol id="passos"><li>Abra o gravador do celular e comece a gravar.</li><li>Volte pra esta página, com o gravador rodando, e toque em “Ler em tela cheia”.</li><li>Depois da contagem, leia a linha do triângulo. Toque na tela se quiser pausar.</li><li>No fim, pare o gravador e suba o áudio na sua pasta de gravações.</li></ol>
+<div class="nota"><b>Errou uma palavra?</b> Não pare. Respire, repita a frase inteira e siga. Na edição fica só a melhor. Fale no seu ritmo: o vídeo é encaixado na sua voz depois.</div>
+<div class="nota"><b>Pra voz sair limpa:</b> ambiente sem ventilador, celular a um palmo da boca e um pouco de lado.</div></section>
+<section class="band"><h2>Prefere ler por cima do gravador?</h2><p style="margin-top:0">O roteiro também abre numa janela flutuante, que fica sobre outros aplicativos. Funciona pelo Safari ou pelo Chrome.</p><video id="v" playsinline muted controls></video>
+<button id="janela" style="background:#1D1B22;color:#fff" disabled>Abrir janela flutuante</button><p id="aviso2" role="status" style="font-weight:700"></p></section>
 <section class="band" id="salvar"><h2>Guardar no celular</h2><p style="margin-top:0">Se a janela não abrir por aqui, salve o vídeo do teleprompter e abra por um aplicativo de vídeo que tenha janela flutuante.</p><button id="baixar">Salvar vídeo</button></section>
 <section class="band" id="texto"><h2>Roteiro completo</h2><div></div></section>
+<div id="leitor" role="dialog" aria-label="Leitura do roteiro"><div id="rola"></div><svg id="seta" viewBox="0 0 113 100"><path d="M0 0H113L56.5 100Z" fill="#00B8A0"/></svg><div id="barra"></div><div id="conta"></div>
+<div id="ctl"><button id="fechar">Fechar</button><button id="menor">Letra −</button><button id="maior">Letra +</button><button id="volta">Início</button><button id="segue" style="background:#00B8A0">Seguir</button></div></div>
 <footer class="band"><img src="logo.svg" alt="POLVO RH"></footer>
 <script>{
 // Pra incluir um motion novo: gere o vídeo com gerar.js e acrescente o id aqui, o mais novo primeiro.
 const MOTIONS=[{id:'mapa-da-recolocacao',titulo:'Mapa da Recolocação em 7 dias'}];
-const $=i=>document.getElementById(i),v=$('v'),av=t=>$('aviso').textContent=t;let blob,vel=1,url;
+const $=i=>document.getElementById(i),v=$('v'),av=t=>$('aviso').textContent=t,av2=t=>$('aviso2').textContent=t;let blob,vel=1,url,rot;
 const ler=(k,p)=>{try{return localStorage.getItem(k)||p}catch{return p}},gravar=(k,x)=>{try{localStorage.setItem(k,x)}catch{}};
 MOTIONS.forEach(m=>$('motion').add(new Option(m.titulo,m.id)));
 const velocidade=x=>{vel=x;v.defaultPlaybackRate=v.playbackRate=x;document.querySelectorAll('.vel button').forEach(b=>b.setAttribute('aria-pressed',+b.value===x));gravar('tp-vel',x)};
 [.8,.9,1,1.1].forEach(x=>{const b=document.createElement('button');b.value=x;b.textContent=String(x).replace('.',',')+'x';b.onclick=()=>velocidade(x);document.querySelector('.vel').append(b)});
-const PASSOS={ios:['Toque em “Abrir janela flutuante”. O texto vira uma janelinha.','Vá pra tela de início e abra a Câmera no modo Vídeo. A contagem dá 12 segundos pra isso.','Arraste a janela pra perto da lente e aumente com dois dedos.','Comece a gravar antes do zero e leia a linha do triângulo.'],
-and:['Abra esta página no Chrome e toque em “Abrir janela flutuante”.','Volte pra tela inicial e abra a Câmera no modo Vídeo. A contagem dá 12 segundos pra isso.','Arraste a janela pra perto da lente. Em muitos aparelhos, dois toques ou dois dedos aumentam.','Comece a gravar antes do zero e leia a linha do triângulo.']};
-const aparelho=a=>{document.querySelectorAll('[data-ap]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ap===a));$('passos').replaceChildren(...PASSOS[a].map(t=>{const l=document.createElement('li');l.textContent=t;return l}))};
-document.querySelectorAll('[data-ap]').forEach(b=>b.onclick=()=>aparelho(b.dataset.ap));
-async function carregar(id){$('abrir').disabled=true;$('abrir').textContent='Carregando roteiro…';av('');blob=null;
+async function carregar(id){$('abrir').disabled=$('janela').disabled=true;$('abrir').textContent='Carregando roteiro…';av('');blob=null;
  try{const [r,f]=await Promise.all([fetch(`roteiros/${id}.json`),fetch(`videos/${id}.mp4`)]);if(!r.ok||!f.ok)throw 0;const j=await r.json(),b=new Blob([await f.arrayBuffer()],{type:'video/mp4'});if($('motion').value!==id)return;
- blob=b;if(url)URL.revokeObjectURL(url);v.src=url=URL.createObjectURL(b);velocidade(vel);
+ blob=b;if(url)URL.revokeObjectURL(url);v.src=url=URL.createObjectURL(b);velocidade(vel);rot=j;
  document.querySelector('#texto div').replaceChildren(...j.falas.map(x=>{const p=document.createElement('p');p.textContent=x.texto;return p}));
- $('abrir').disabled=false;$('abrir').textContent='Abrir janela flutuante'}catch{av('Não consegui carregar. Confira a internet e recarregue a página.')}}
+ $('abrir').disabled=$('janela').disabled=false;$('abrir').textContent='Ler em tela cheia'}catch{av('Não consegui carregar. Confira a internet e recarregue a página.')}}
 $('motion').onchange=e=>carregar(e.target.value);
-$('abrir').onclick=async()=>{av('');v.currentTime=0;v.playbackRate=vel;const tocar=v.play();
+$('janela').onclick=async()=>{av2('');v.currentTime=0;v.playbackRate=vel;const tocar=v.play();
  try{if(v.requestPictureInPicture&&document.pictureInPictureEnabled)await v.requestPictureInPicture();
   else if(v.webkitSupportsPresentationMode?.('picture-in-picture'))v.webkitSetPresentationMode('picture-in-picture');else throw 0;
-  await tocar;av('Janela aberta. Agora vá pra câmera.')}
- catch{v.pause();v.currentTime=0;av('Este aplicativo bloqueou a janela flutuante. Abra a página no Safari ou no Chrome.')}};
+  await tocar;av2('Janela aberta. Agora vá pro gravador.')}
+ catch{v.pause();v.currentTime=0;av2('Este aplicativo bloqueou a janela flutuante. Abra a página no Safari ou no Chrome.')}};
+// leitura em tela cheia: rola pelo tempo de cada fala do roteiro
+const L=$('leitor'),PRE=5;let pal=[],pts=[],t=0,ant=0,tocando=false,trava,letra=+ler('tp-letra',0)||Math.round(Math.max(34,Math.min(64,innerWidth*.098)));
+const medir=()=>{L.style.setProperty('--f',letra+'px');const ls=[];for(const w of pal){const y=w.s.offsetTop+w.s.offsetHeight/2,u=ls[ls.length-1];if(u&&Math.abs(u.y-y)<8)u.b=w.b;else ls.push({y,a:w.a,b:w.b})}pts=ls.map(l=>[(l.a+l.b)/2,l.y])};
+const montar=()=>{pal=[];$('rola').replaceChildren(...rot.falas.map(f=>{const p=document.createElement('p'),n=f.texto.length;let k=0;for(const x of f.texto.split(' ')){const s=document.createElement('span');s.textContent=x;p.append(s,' ');pal.push({s,a:f.t+f.d*k/n,b:f.t+f.d*Math.min(1,(k+x.length+1)/n)});k+=x.length+1}return p}));medir()};
+const pintar=()=>{let y=pts[0][1];const n=pts.length;if(t>=pts[n-1][0])y=pts[n-1][1];else for(let i=0;i<n-1;i++)if(t>=pts[i][0]&&t<pts[i+1][0]){y=pts[i][1]+(pts[i+1][1]-pts[i][1])*(t-pts[i][0])/(pts[i+1][0]-pts[i][0]);break}
+ $('rola').style.transform=`translateY(${L.clientHeight*.32+12-y}px)`;for(const w of pal)w.s.className=t>w.b?'v':'';$('barra').style.width=100*Math.max(0,Math.min(1,t/rot.duracao))+'%';
+ const fim=t>=rot.duracao,c=$('conta');c.style.display=t<0||fim?'flex':'none';c.className=fim?'txt':'';c.textContent=fim?'Pronto! Pode parar o gravador.':Math.ceil(-t)};
+const passo=g=>{if(!tocando)return;t+=Math.min(.25,(g-ant)/1000)*(t<0?1:vel);ant=g;pintar();t>=rot.duracao?parar():requestAnimationFrame(passo)};
+const acordar=async()=>{try{trava=await navigator.wakeLock.request('screen')}catch{}};
+const tocar=()=>{if(t>=rot.duracao)t=-PRE;tocando=true;L.classList.add('tocando');ant=performance.now();requestAnimationFrame(passo);acordar()},parar=()=>{tocando=false;L.classList.remove('tocando')};
+$('abrir').onclick=()=>{av('');v.pause();L.classList.add('on');document.documentElement.style.overflow='hidden';L.requestFullscreen?.().catch(()=>{});montar();t=-PRE;pintar();tocar()};
+$('fechar').onclick=e=>{e.stopPropagation();parar();L.classList.remove('on');document.documentElement.style.overflow='';if(document.fullscreenElement)document.exitFullscreen();trava?.release?.();trava=null};
+$('ctl').onclick=e=>e.stopPropagation();$('segue').onclick=tocar;$('volta').onclick=()=>{t=-PRE;pintar();tocar()};
+const mudar=d=>{letra=Math.max(26,Math.min(90,letra+d));gravar('tp-letra',letra);medir();pintar()};$('menor').onclick=()=>mudar(-4);$('maior').onclick=()=>mudar(4);
+L.onclick=()=>tocando?parar():tocar();addEventListener('resize',()=>{if(L.classList.contains('on')){medir();pintar()}});
+addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key===' '){e.preventDefault();L.onclick()}if(e.key==='Escape')$('fechar').click()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&tocando)parar()});
 $('salvar').hidden=true;
-(async()=>{const d=await window.claude?.use?.('downloads');if(!d)return;$('salvar').hidden=false;$('baixar').onclick=async()=>{if(blob)try{await d.save({filename:`teleprompter-${$('motion').value}.mp4`,data:blob})}catch{av('O vídeo não foi salvo.')}}})();
-aparelho(/Android/i.test(navigator.userAgent)?'and':'ios');velocidade(+ler('tp-vel',1)||1);carregar(MOTIONS[0].id);
+(async()=>{const d=await window.claude?.use?.('downloads');if(!d)return;$('salvar').hidden=false;$('baixar').onclick=async()=>{if(blob)try{await d.save({filename:`teleprompter-${$('motion').value}.mp4`,data:blob})}catch{av2('O vídeo não foi salvo.')}}})();
+velocidade(+ler('tp-vel',1)||1);carregar(MOTIONS[0].id);
 }</script></body></html>

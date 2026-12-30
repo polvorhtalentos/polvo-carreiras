@@ -17,6 +17,6 @@ function preparar(r){R=r;$('txt').innerHTML='';W=[];
 function render(q){const t=q-PRE;let y=pts[0][1];const n=pts.length;if(t>=pts[n-1][0])y=pts[n-1][1];else for(let i=0;i<n-1;i++)if(t>=pts[i][0]&&t<pts[i+1][0])y=pts[i][1]+(pts[i+1][1]-pts[i][1])*(t-pts[i][0])/(pts[i+1][0]-pts[i][0]);
  $('txt').style.top=ALVO-y+'px';for(const w of W)w.s.className=t>w.fim?'v':'';
  $('bar').style.width=1200*Math.max(0,Math.min(1,t/R.duracao))+'px';
- const fim=t>=R.duracao,ini=t<-4;$('cap').style.display=fim||ini?'block':'none';$('msg').textContent=fim?'Pronto! Pode parar de gravar.':'Abra a câmera e comece a gravar';$('num').textContent=ini?Math.ceil(-t):'';
+ const fim=t>=R.duracao,ini=t<-4;$('cap').style.display=fim||ini?'block':'none';$('msg').textContent=fim?'Pronto! Pode parar de gravar.':'Abra o gravador e comece a gravar';$('num').textContent=ini?Math.ceil(-t):'';
  $('mini').style.display=t<0&&!ini?'flex':'none';$('mini').textContent=Math.ceil(-t)}
 </script></body></html>
