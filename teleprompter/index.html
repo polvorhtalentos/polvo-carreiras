@@ -32,7 +32,7 @@ footer img{height:22px;display:block}
 #ctl{position:absolute;left:12px;right:12px;bottom:22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#ctl button{padding:0;font-size:15px;min-height:48px}
 #leitor.tocando #ctl{display:none}
 #abrir{background:#fff}#gravar{width:100%;min-height:68px;font-size:20px;background:#00B8A0;margin-top:18px}#gravar+#abrir{margin-top:10px;min-height:52px;font-size:17px}
-#audio{background:#fff}#audio audio{display:block;width:100%;margin:0 0 14px}#audio button{width:100%;margin-top:10px;background:#F5F5F2}#audio #enviar{background:#00B8A0;min-height:64px;font-size:19px;margin-top:0}
+#audio{background:#fff}#audio audio{display:block;width:100%;margin:0 0 14px}#audio button{width:100%;margin-top:10px;background:#F5F5F2}#audio #partilhar{background:#1D1B22;color:#fff}#audio #enviar{background:#00B8A0;min-height:64px;font-size:19px;margin-top:0}
 #audio a{color:#1D1B22;font-weight:700}#st{font-weight:700;margin:14px 0 0;min-height:1.5em}#tam{margin:0 0 12px}
 #arq{position:absolute;width:1px;height:1px;opacity:0}label.arq{display:flex;align-items:center;justify-content:center;min-height:52px;margin:0;border-radius:14px;background:#1D1B22;color:#fff;font:600 17px Montserrat,sans-serif;letter-spacing:-.02em;cursor:pointer}#arq:focus-visible+label{outline:3px solid #1D1B22;outline-offset:3px}
 #rec{position:absolute;top:0;left:0;right:0;display:none;align-items:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 14px 12px;background:#1D1B22;z-index:2;font:600 17px Montserrat,sans-serif}
@@ -44,7 +44,7 @@ footer img{height:22px;display:block}
 <label for="motion">Motion</label><select id="motion"></select>
 <button id="gravar" disabled>Gravar lendo o roteiro</button><button id="abrir" disabled>Carregando roteiro…</button><p id="aviso" role="status"></p>
 <label id="lv">Velocidade</label><div class="vel" role="group" aria-labelledby="lv"></div></header>
-<section class="band" id="audio" hidden tabindex="-1"><h2>Seu áudio</h2><audio id="ouvir" controls></audio><p id="tam"></p><button id="enviar">Enviar pro Drive</button><button id="denovo">Gravar de novo</button><button id="guardar" hidden>Salvar no celular</button><p id="st" role="status"></p></section>
+<section class="band" id="audio" hidden tabindex="-1"><h2>Seu áudio</h2><audio id="ouvir" controls></audio><p id="tam"></p><button id="enviar">Enviar pro Drive</button><button id="partilhar" hidden>Compartilhar</button><button id="denovo">Gravar de novo</button><button id="guardar" hidden>Salvar no celular</button><p id="st" role="status"></p></section>
 <section class="band"><h2>Como gravar o áudio</h2><ol id="passos"><li>Escolha o motion e toque em “Gravar lendo o roteiro”.</li><li>Depois da contagem, leia a linha do triângulo. Se tocar na tela, o texto pausa e o áudio continua gravando.</li><li>No fim, toque em “Parar”.</li><li>Ouça e toque em “Enviar pro Drive”.</li></ol>
 <div class="nota"><b>Errou uma palavra?</b> Não pare. Respire, repita a frase inteira e siga. Na edição fica só a melhor. Fale no seu ritmo: o vídeo é encaixado na sua voz depois.</div>
 <div class="nota"><b>Pra voz sair limpa:</b> ambiente sem ventilador, celular a um palmo da boca e um pouco de lado.</div></section>
@@ -104,7 +104,10 @@ const FORA='O microfone não foi liberado. No aplicativo do Claude ele é bloque
 const carimbo=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}-${z(d.getHours())}h${z(d.getMinutes())}m${z(d.getSeconds())}`};
 const EXT={'audio/mp4':'m4a','audio/x-m4a':'m4a','audio/m4a':'m4a','audio/webm':'webm','audio/ogg':'ogg','audio/mpeg':'mp3','audio/wav':'wav','audio/x-wav':'wav','audio/aac':'aac'};
 const mostrar=(b,n,seg)=>{audio=b;nome=n;enviado=false;if(urlA)URL.revokeObjectURL(urlA);$('ouvir').src=urlA=URL.createObjectURL(b);const mb=b.size/1048576;$('tam').textContent=(seg?mmss(seg)+' de gravação, ':'')+(mb<.1?Math.max(1,Math.round(b.size/1024))+' KB':mb.toFixed(1).replace('.',',')+' MB');
- $('enviar').disabled=false;$('enviar').textContent='Enviar pro Drive';st('');$('audio').hidden=false;$('audio').scrollIntoView({block:'start'});$('audio').focus({preventScroll:true})};
+ $('enviar').disabled=false;$('enviar').textContent='Enviar pro Drive';st('');$('partilhar').hidden=!podePartilhar();$('audio').hidden=false;$('audio').scrollIntoView({block:'start'});$('audio').focus({preventScroll:true})};
+const arquivo=()=>new File([audio],nome,{type:audio.type.split(';')[0].replace(/^audio\/(x-m4a|m4a)$/,'audio/mp4')});
+const podePartilhar=()=>{try{return !!navigator.share&&navigator.canShare({files:[arquivo()]})}catch{return false}};
+$('partilhar').onclick=async()=>{const b=audio;try{await navigator.share({files:[arquivo()]});if(audio===b){enviado=true;st('Compartilhado. Se escolheu o Drive, salve na pasta “Gravações do Teleprompter POLVO”.')}}catch(e){if(e?.name==='AbortError')return;$('partilhar').hidden=true;st('Este navegador bloqueou o compartilhar nesta página. Use “Enviar pro Drive”.')}};
 const descartar=()=>!audio||enviado||confirma();
 let pediu=0;const confirma=()=>{if(Date.now()-pediu<6000)return true;pediu=Date.now();st('Este áudio ainda não foi enviado. Toque de novo pra trocar por outro.');av('O último áudio ainda não foi enviado. Toque de novo pra gravar por cima.');return false};
 const comecar=async()=>{if(rec||preparando||!descartar())return;av('');$('ouvir').pause();preparando=true;$('gravar').textContent='Abrindo o microfone…';
@@ -130,11 +133,11 @@ $('enviar').onclick=async()=>{const b=audio,n=nome;if(!b)return;if(b.size>20*104
  $('enviar').disabled=true;$('enviar').textContent='Enviando…';st('Se aparecer um pedido de permissão, toque em permitir.');let ok=false;
  try{const mcp=await window.claude?.use?.('mcp');if(!mcp)throw{code:'fora'};
   const tipo=b.type.split(';')[0].replace(/^audio\/(x-m4a|m4a)$/,'audio/mp4'),arqs=(await mcp.listTools().catch(()=>({}))).fileArgs;let c;
-  if(arqs)c={$file:{data:b,name:n,type:tipo}};else if(b.size<700*1024)c=await b64(b);else throw{code:'grande'};
+  if(b.size<700*1024)c=await b64(b);else if(arqs)c={$file:{data:b,name:n,type:tipo}};else throw{code:'grande'};
   const res=await mcp.callTool(DRIVE,'create_file',{title:n,parentId:PASTA,contentMimeType:tipo,disableConversionToGoogleType:true,base64Content:c});
   let p=res.payload;if(typeof p==='string')try{p=JSON.parse(p)}catch{}
   ok=true;if(audio===b){enviado=true;st('Enviado! Agora é só avisar no chat do Claude.',/^https:\/\//.test(p?.viewUrl||'')?p.viewUrl:'')}}
- catch(e){if(audio===b)st(e?.code==='fora'?'O envio só funciona com a sua conta do Claude aberta neste navegador.':e?.code==='grande'?'Este aplicativo não envia arquivos deste tamanho. Salve no celular ou abra a página no navegador.':ERRO[e?.code]||'Não consegui confirmar o envio. Confira a pasta no Drive antes de enviar de novo. O áudio continua aqui.')}
+ catch(e){if(audio===b)st(e?.code==='fora'?'O envio só funciona com a sua conta do Claude aberta neste navegador.':e?.code==='grande'?'Este aplicativo não envia arquivos deste tamanho. Salve no celular ou abra a página no navegador.':ERRO[e?.code]||'Não consegui confirmar o envio. Confira a pasta no Drive antes de enviar de novo. O áudio continua aqui.'+(e?.code?` (código: ${e.code})`:''))}
  if(audio===b){$('enviar').disabled=ok;$('enviar').textContent=ok?'Enviado pro Drive':'Enviar pro Drive'}};
 addEventListener('beforeunload',e=>{if(rec||(audio&&!enviado))e.preventDefault()});
 (async()=>{const d=await window.claude?.use?.('downloads');if(!d)return;$('guardar').hidden=false;$('guardar').onclick=async()=>{if(audio)try{await d.save({filename:nome,data:audio});st('Áudio salvo no celular.')}catch{st('O áudio não foi salvo.')}}})();
