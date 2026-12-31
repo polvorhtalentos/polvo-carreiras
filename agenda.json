@@ -1,12 +1,12 @@
 {
   "fuso": "America/Sao_Paulo",
-  "como_ler": "status 'pronto': montar a prévia com vídeo, capa e legenda e agendar em 'publicar_em' somente depois que o Bruno aprovar a prévia. status 'aguardando': não agendar. Cada id é publicado uma única vez.",
+  "como_ler": "status 'pronto': montar a prévia com vídeo, capa e legenda e agendar em 'publicar_em' somente depois que o Bruno aprovar a prévia. status 'agendado': já está programado, não repetir. status 'aguardando': não agendar. Cada id é publicado uma única vez.",
   "reels": [
     {
       "id": "reel-01",
       "titulo": "A IA reprovou. Eu aprovei.",
-      "status": "pronto",
-      "publicar_em": "2027-01-04T18:40:00-03:00",
+      "status": "agendado",
+      "publicar_em": "2027-01-05T12:10:00-03:00",
       "video": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/videos/reel-01-a-ia-reprovou-eu-aprovei.mp4",
       "capa": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/capas/reel-01-a-ia-reprovou-eu-aprovei-capa.jpg",
       "legenda_arquivo": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/legendas/reel-01-a-ia-reprovou-eu-aprovei-legenda.txt",
@@ -15,8 +15,8 @@
     {
       "id": "reel-02",
       "titulo": "Vaga simples. Inglês avançado.",
-      "status": "pronto",
-      "publicar_em": "2027-01-05T18:40:00-03:00",
+      "status": "aguardando",
+      "publicar_em": null,
       "video": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/videos/reel-02-vaga-simples-ingles-avancado.mp4",
       "capa": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/capas/reel-02-vaga-simples-ingles-avancado-capa.jpg",
       "legenda_arquivo": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/legendas/reel-02-vaga-simples-ingles-avancado-legenda.txt",
@@ -26,7 +26,7 @@
       "id": "reel-03",
       "titulo": "Ela tem um bebê. E passou na vaga.",
       "status": "pronto",
-      "publicar_em": "2027-01-06T18:40:00-03:00",
+      "publicar_em": "2027-01-16T18:40:00-03:00",
       "video": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/videos/reel-03-ela-tem-um-bebe.mp4",
       "capa": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/capas/reel-03-ela-tem-um-bebe-capa.jpg",
       "legenda_arquivo": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/legendas/reel-03-ela-tem-um-bebe-legenda.txt",
@@ -45,8 +45,8 @@
     {
       "id": "reel-05",
       "titulo": "Atrasou uma vez. Já virou rótulo.",
-      "status": "pronto",
-      "publicar_em": "2027-01-08T18:40:00-03:00",
+      "status": "aguardando",
+      "publicar_em": null,
       "video": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/videos/reel-05-atrasou-uma-vez.mp4",
       "capa": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/capas/reel-05-atrasou-uma-vez-capa.jpg",
       "legenda_arquivo": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/legendas/reel-05-atrasou-uma-vez-legenda.txt",
@@ -55,8 +55,8 @@
     {
       "id": "reel-06",
       "titulo": "O que você diria no elevador?",
-      "status": "pronto",
-      "publicar_em": "2027-01-09T18:40:00-03:00",
+      "status": "agendado",
+      "publicar_em": "2027-01-04T12:10:00-03:00",
       "video": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/videos/reel-06-o-que-voce-diria-no-elevador.mp4",
       "capa": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/capas/reel-06-o-que-voce-diria-no-elevador-capa.jpg",
       "legenda_arquivo": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/legendas/reel-06-o-que-voce-diria-no-elevador-legenda.txt",
@@ -111,6 +111,98 @@
       "capa": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/capas/reel-11-mapa-da-recolocacao-capa.jpg",
       "legenda_arquivo": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/legendas/reel-11-mapa-da-recolocacao-legenda.txt",
       "legenda": "Tá buscando vaga e sente que ninguém vê o seu perfil? Esse é o Mapa da Recolocação em 7 dias.\n\nDia 1: escreva em uma frase o cargo, a área e o tipo de empresa que você procura.\nDia 2: leia 10 vagas e marque as palavras que se repetem.\nDia 3: arrume o seu perfil.\nDia 4: no currículo, troque tarefa por entrega.\nDia 5: escolha 10 empresas pra acompanhar e movimente a sua rede.\nDia 6: prepare 3 histórias pra entrevista.\nDia 7: anote onde você se candidatou, quem respondeu e o que travou.\n\nSalva esse mapa pra sua próxima vaga. E se você quer esse caminho feito pro seu momento, comenta MAPA.\n\nBruno Magalhães | HR Business Partner | R&S, D&I, DHO e People Analytics\n\n#LinkedIn #Carreira #RH #Recolocação"
+    },
+    {
+      "id": "reel-13",
+      "titulo": "3 perguntas antes de delegar",
+      "status": "pronto",
+      "publicar_em": "2027-01-22T18:40:00-03:00",
+      "video": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/videos/reel-13-3-perguntas-antes-de-delegar.mp4",
+      "capa": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/capas/reel-13-3-perguntas-antes-de-delegar-capa.jpg",
+      "legenda_arquivo": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/legendas/reel-13-3-perguntas-antes-de-delegar-legenda.txt",
+      "legenda": "Antes de passar uma tarefa pra alguém, responda três perguntas:\n\n1. Essa pessoa sabe fazer essa tarefa?\n2. Ela quer fazer e confia que consegue?\n3. Que estilo de liderança ela precisa agora: diretivo, treinamento, apoio ou delegativo?\n\nA resposta muda de tarefa pra tarefa, mesmo quando a pessoa é a mesma.\n\nSalva pra usar na próxima vez que for delegar.\n\nTrecho de um treinamento de liderança.\n\nBruno Magalhães | HR Business Partner | R&S, D&I, DHO e People Analytics\n\n#LinkedIn #Carreira #RH #Liderança"
+    },
+    {
+      "id": "reel-14",
+      "titulo": "O seu jeito ou o da meta?",
+      "status": "pronto",
+      "publicar_em": "2027-01-08T18:40:00-03:00",
+      "video": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/videos/reel-14-o-seu-jeito-ou-o-da-meta.mp4",
+      "capa": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/capas/reel-14-o-seu-jeito-ou-o-da-meta-capa.jpg",
+      "legenda_arquivo": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/legendas/reel-14-o-seu-jeito-ou-o-da-meta-legenda.txt",
+      "legenda": "Nem sempre o jeito que eu acho mais bonito é o que a equipe precisa.\n\nQuem lidera olha pro objetivo: as metas, o planejamento e o que faz sentido pra organização. O gosto pessoal entra na conta, mas não decide sozinho.\n\nAntes de pedir pra refazer, pergunte: isso muda o resultado ou é só o meu jeito?\n\nVocê já pediu pra refazer algo que estava bom?\n\nTrecho de um treinamento de liderança.\n\nBruno Magalhães | HR Business Partner | R&S, D&I, DHO e People Analytics\n\n#LinkedIn #Carreira #RH #Liderança"
+    },
+    {
+      "id": "serie-01",
+      "titulo": "Chegou agora? Estilo diretivo",
+      "serie": "Liderança situacional",
+      "episodio": 1,
+      "status": "pronto",
+      "publicar_em": "2027-01-18T18:40:00-03:00",
+      "video": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/videos/serie-01-diretivo.mp4",
+      "capa": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/capas/serie-01-diretivo-capa.jpg",
+      "legenda_arquivo": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/legendas/serie-01-diretivo-legenda.txt",
+      "legenda": "Liderar todo mundo do mesmo jeito não funciona.\n\nA liderança situacional tem quatro estilos, e você escolhe conforme o momento da pessoa naquela tarefa. Esta semana eu mostro um por dia.\n\nHoje é o diretivo, pra quem acabou de chegar: tem muita vontade e ainda conhece pouco do trabalho. Quem lidera apresenta, mostra passo a passo e faz junto.\n\nAlguém chegou agora no seu time? Salva e me acompanha até o episódio 4.\n\nEpisódio 1 de 4 da série sobre liderança situacional, com trecho de um treinamento.\n\nBruno Magalhães | HR Business Partner | R&S, D&I, DHO e People Analytics\n\n#LinkedIn #Carreira #RH #Liderança"
+    },
+    {
+      "id": "serie-02",
+      "titulo": "Quer o porquê? Estilo treinamento",
+      "serie": "Liderança situacional",
+      "episodio": 2,
+      "status": "pronto",
+      "publicar_em": "2027-01-19T18:40:00-03:00",
+      "video": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/videos/serie-02-treinamento.mp4",
+      "capa": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/capas/serie-02-treinamento-capa.jpg",
+      "legenda_arquivo": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/legendas/serie-02-treinamento-legenda.txt",
+      "legenda": "A pessoa já conhece um pouco da tarefa, mas o empenho caiu. E agora?\n\nNessa fase ela quer entender o motivo: por que eu faço isso? Por que tem que ser dessa forma?\n\nNo estilo treinamento, quem lidera explica, ouve as ideias, olha pros desafios e traz motivação. A decisão ainda fica com a liderança.\n\nVocê costuma explicar o porquê das tarefas? Me conta aqui.\n\nEpisódio 2 de 4 da série sobre liderança situacional, com trecho de um treinamento.\n\nBruno Magalhães | HR Business Partner | R&S, D&I, DHO e People Analytics\n\n#LinkedIn #Carreira #RH #Liderança"
+    },
+    {
+      "id": "serie-03",
+      "titulo": "Sabe fazer, mas trava? Estilo apoio",
+      "serie": "Liderança situacional",
+      "episodio": 3,
+      "status": "pronto",
+      "publicar_em": "2027-01-20T18:40:00-03:00",
+      "video": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/videos/serie-03-apoio.mp4",
+      "capa": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/capas/serie-03-apoio-capa.jpg",
+      "legenda_arquivo": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/legendas/serie-03-apoio-legenda.txt",
+      "legenda": "A pessoa sabe fazer, já fez antes e mesmo assim trava.\n\nIsso acontece muito quando a tarefa cresce: muda o tamanho, a proporção ou o impacto. A competência ela tem. Falta confiança.\n\nNo estilo apoio, eu oriento lembrar a pessoa do que ela já entregou. Um \"em tal momento você já fez isso\" ajuda mais do que explicar tudo de novo.\n\nQuem já te deu essa força no trabalho? Marca essa pessoa.\n\nEpisódio 3 de 4 da série sobre liderança situacional, com trecho de um treinamento.\n\nBruno Magalhães | HR Business Partner | R&S, D&I, DHO e People Analytics\n\n#LinkedIn #Carreira #RH #Liderança"
+    },
+    {
+      "id": "serie-04",
+      "titulo": "Já domina? Estilo delegativo",
+      "serie": "Liderança situacional",
+      "episodio": 4,
+      "status": "pronto",
+      "publicar_em": "2027-01-21T18:40:00-03:00",
+      "video": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/videos/serie-04-delegativo.mp4",
+      "capa": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/capas/serie-04-delegativo-capa.jpg",
+      "legenda_arquivo": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/legendas/serie-04-delegativo-legenda.txt",
+      "legenda": "Delegou, mas ainda olha cada detalhe?\n\nO estilo delegativo é pra quem já domina a tarefa, já gerou resultado e sente confiança pra seguir. Aí a liderança passa a bola e acompanha o resultado.\n\nCom esse, fechamos os quatro: diretivo, treinamento, apoio e delegativo. O melhor é o que combina com o momento da pessoa.\n\nQual deles você mais usa? Me conta nos comentários.\n\nEpisódio 4 de 4 da série sobre liderança situacional, com trecho de um treinamento.\n\nBruno Magalhães | HR Business Partner | R&S, D&I, DHO e People Analytics\n\n#LinkedIn #Carreira #RH #Liderança"
+    }
+  ],
+  "longos": [
+    {
+      "id": "longo-03",
+      "titulo": "O que colocar no currículo?",
+      "formato": "horizontal 16:9",
+      "status": "aguardando",
+      "publicar_em": null,
+      "video": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/videos/longo-03-o-que-colocar-no-curriculo.mp4",
+      "capa": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/capas/longo-03-o-que-colocar-no-curriculo-capa.jpg",
+      "legenda_arquivo": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/legendas/longo-03-o-que-colocar-no-curriculo-legenda.txt",
+      "legenda": "Função, empresa e período. Se o seu currículo só tem isso, falta a melhor parte.\n\nConte o que você fez, quais eram as suas responsabilidades e o resultado que entregou. Depois resuma, porque ninguém vai ler 12 páginas.\n\nNo vídeo eu mostro também como usar as palavras-chave das vagas e quando vale ter mais de um currículo.\n\nSalva e revisa o seu ainda esta semana.\n\nTrecho de uma palestra sobre carreira.\n\nBruno Magalhães | HR Business Partner | R&S, D&I, DHO e People Analytics\n\n#LinkedIn #Carreira #RH #Currículo"
+    },
+    {
+      "id": "longo-04",
+      "titulo": "Entrevista em inglês?",
+      "formato": "horizontal 16:9",
+      "status": "aguardando",
+      "publicar_em": null,
+      "video": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/videos/longo-04-entrevista-em-ingles.mp4",
+      "capa": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/capas/longo-04-entrevista-em-ingles-capa.jpg",
+      "legenda_arquivo": "https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/legendas/longo-04-entrevista-em-ingles-legenda.txt",
+      "legenda": "Entrevista em inglês dá um frio na barriga, né?\n\nEu oriento treinar antes do processo, um pouco por dia, e separar as palavras da sua área. E participe mesmo com insegurança: cada entrevista te deixa com mais prática pra próxima.\n\nEsperar o momento perfeito só adia a sua chance.\n\nVocê já travou numa entrevista em inglês? Me conta aqui.\n\nTrecho de uma palestra sobre carreira.\n\nBruno Magalhães | HR Business Partner | R&S, D&I, DHO e People Analytics\n\n#LinkedIn #Carreira #RH #EntrevistadeEmprego"
     }
   ]
 }
