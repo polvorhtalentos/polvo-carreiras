@@ -1,40 +1,70 @@
 {
  "id": "obrigado-e-feliz-2027",
  "titulo": "Obrigado e feliz 2027",
- "duracao": 28,
+ "duracao": 52.4,
  "falas": [
   {
    "t": 0.4,
-   "d": 3.2,
+   "d": 2.8,
    "texto": "Antes do ano virar, eu quero agradecer."
   },
   {
-   "t": 4.4,
+   "t": 3.8,
+   "d": 3.2,
+   "texto": "A quem acreditou no trabalho da POLVO."
+  },
+  {
+   "t": 7.7,
+   "d": 3.3,
+   "texto": "A quem buscou um simples conselho, uma orientação."
+  },
+  {
+   "t": 11.8,
+   "d": 4,
+   "texto": "Teve conversa sobre carreira, posicionamento e desenvolvimento."
+  },
+  {
+   "t": 16.3,
+   "d": 4,
+   "texto": "E teve dúvida sobre férias, holerite e folha de pagamento."
+  },
+  {
+   "t": 20.8,
+   "d": 3.8,
+   "texto": "Poder ajudar foi muito gratificante pra mim, como profissional."
+  },
+  {
+   "t": 25.1,
+   "d": 4.2,
+   "texto": "E a quem viu na POLVO uma referência e uma chance de crescer."
+  },
+  {
+   "t": 29.8,
    "d": 3.4,
    "texto": "A quem buscou uma vaga, e não desistiu."
   },
   {
-   "t": 8.5,
+   "t": 33.7,
    "d": 2.8,
    "texto": "A quem lidera ouvindo gente."
   },
   {
-   "t": 12.5,
-   "d": 3.4,
+   "t": 37.4,
+   "d": 3.5,
    "texto": "A quem abriu uma porta: indicou, respondeu, acreditou."
   },
   {
-   "t": 16.5,
+   "t": 41.4,
    "d": 2.4,
    "texto": "Agora é hora de virar a página."
   },
   {
-   "t": 19.8,
+   "t": 44.8,
    "d": 3.9,
    "texto": "Que 2027 traga mais respostas, mais escuta e mais portas abertas."
   },
   {
-   "t": 24.5,
+   "t": 49.3,
    "d": 2.6,
    "texto": "Obrigado por tudo. Feliz 2027!"
   }
