@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><title>Teleprompter POLVO</title>
-<meta name="claude:search" content="Teleprompter da POLVO RH em português. A pessoa escolhe um motion, ajusta a velocidade e lê o roteiro rolando em tela cheia enquanto o gravador de áudio do celular grava. Também abre numa janela flutuante. Fundo lilás, vídeo preto com letras brancas grandes. Também chamado de prompter ou TP.">
+<meta name="claude:search" content="Teleprompter da POLVO RH em português. A pessoa escolhe um motion, ajusta a velocidade e lê o roteiro rolando em tela cheia enquanto a própria página grava a voz e envia o áudio pro Google Drive. Também abre numa janela flutuante. Fundo lilás, vídeo preto com letras brancas grandes. Também chamado de prompter ou TP.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:Montserrat;font-weight:100 900;font-display:swap;src:url(fontes/montserrat-latin-wght-normal.woff2)}
@@ -31,35 +31,46 @@ footer img{height:22px;display:block}
 #barra{position:absolute;left:0;bottom:0;height:6px;background:#00B8A0}
 #ctl{position:absolute;left:12px;right:12px;bottom:22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#ctl button{padding:0;font-size:15px;min-height:48px}
 #leitor.tocando #ctl{display:none}
+#abrir{background:#fff}#gravar{width:100%;min-height:68px;font-size:20px;background:#00B8A0;margin-top:18px}#gravar+#abrir{margin-top:10px;min-height:52px;font-size:17px}
+#audio{background:#fff}#audio audio{display:block;width:100%;margin:0 0 14px}#audio button{width:100%;margin-top:10px;background:#F5F5F2}#audio #enviar{background:#00B8A0;min-height:64px;font-size:19px;margin-top:0}
+#audio a{color:#1D1B22;font-weight:700}#st{font-weight:700;margin:14px 0 0;min-height:1.5em}#tam{margin:0 0 12px}
+#arq{position:absolute;width:1px;height:1px;opacity:0}label.arq{display:flex;align-items:center;justify-content:center;min-height:52px;margin:0;border-radius:14px;background:#1D1B22;color:#fff;font:600 17px Montserrat,sans-serif;letter-spacing:-.02em;cursor:pointer}#arq:focus-visible+label{outline:3px solid #1D1B22;outline-offset:3px}
+#rec{position:absolute;top:0;left:0;right:0;display:none;align-items:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 14px 12px;background:#1D1B22;z-index:2;font:600 17px Montserrat,sans-serif}
+.gravando #rec{display:flex}#rec i{width:14px;height:14px;border-radius:50%;background:#F5487F;flex:none}#nivel{flex:1;height:8px;border-radius:4px;background:#3a3742;overflow:hidden}#nivel b{display:block;height:100%;width:100%;background:#00B8A0;transform-origin:left;transform:scaleX(0)}
+#pararrec{background:#F5487F;min-height:44px;font-size:16px;padding:0 16px}
+[hidden]{display:none!important}
 </style></head><body>
 <header class="band" id="topo"><h1>Teleprompter</h1>
 <label for="motion">Motion</label><select id="motion"></select>
-<button id="abrir" disabled>Carregando roteiro…</button><p id="aviso" role="status"></p>
+<button id="gravar" disabled>Gravar lendo o roteiro</button><button id="abrir" disabled>Carregando roteiro…</button><p id="aviso" role="status"></p>
 <label id="lv">Velocidade</label><div class="vel" role="group" aria-labelledby="lv"></div></header>
-<section class="band"><h2>Como gravar o áudio</h2><ol id="passos"><li>Abra o gravador do celular e comece a gravar.</li><li>Volte pra esta página, com o gravador rodando, e toque em “Ler em tela cheia”.</li><li>Depois da contagem, leia a linha do triângulo. Toque na tela se quiser pausar.</li><li>No fim, pare o gravador e suba o áudio na sua pasta de gravações.</li></ol>
+<section class="band" id="audio" hidden tabindex="-1"><h2>Seu áudio</h2><audio id="ouvir" controls></audio><p id="tam"></p><button id="enviar">Enviar pro Drive</button><button id="denovo">Gravar de novo</button><button id="guardar" hidden>Salvar no celular</button><p id="st" role="status"></p></section>
+<section class="band"><h2>Como gravar o áudio</h2><ol id="passos"><li>Escolha o motion e toque em “Gravar lendo o roteiro”.</li><li>Depois da contagem, leia a linha do triângulo. Se tocar na tela, o texto pausa e o áudio continua gravando.</li><li>No fim, toque em “Parar”.</li><li>Ouça e toque em “Enviar pro Drive”.</li></ol>
 <div class="nota"><b>Errou uma palavra?</b> Não pare. Respire, repita a frase inteira e siga. Na edição fica só a melhor. Fale no seu ritmo: o vídeo é encaixado na sua voz depois.</div>
 <div class="nota"><b>Pra voz sair limpa:</b> ambiente sem ventilador, celular a um palmo da boca e um pouco de lado.</div></section>
+<section class="band"><h2>Já gravou em outro aplicativo?</h2><p style="margin-top:0">Escolha o arquivo de áudio e envie pro Drive por aqui.</p><input type="file" id="arq" accept="audio/*,.m4a,.mp3,.wav,.aac,.ogg,.webm"><label class="arq" for="arq">Escolher áudio</label></section>
 <section class="band"><h2>Prefere ler por cima do gravador?</h2><p style="margin-top:0">O roteiro também abre numa janela flutuante, que fica sobre outros aplicativos. Funciona pelo Safari ou pelo Chrome.</p><video id="v" playsinline muted controls></video>
 <button id="janela" style="background:#1D1B22;color:#fff" disabled>Abrir janela flutuante</button><p id="aviso2" role="status" style="font-weight:700"></p></section>
 <section class="band" id="salvar"><h2>Guardar no celular</h2><p style="margin-top:0">Se a janela não abrir por aqui, salve o vídeo do teleprompter e abra por um aplicativo de vídeo que tenha janela flutuante.</p><button id="baixar">Salvar vídeo</button></section>
 <section class="band" id="texto"><h2>Roteiro completo</h2><div></div></section>
 <div id="leitor" role="dialog" aria-label="Leitura do roteiro"><div id="rola"></div><svg id="seta" viewBox="0 0 113 100"><path d="M0 0H113L56.5 100Z" fill="#00B8A0"/></svg><div id="barra"></div><div id="conta"></div>
+<div id="rec"><i></i><span id="tempo">0:00</span><div id="nivel"><b></b></div><button id="pararrec">Parar</button></div>
 <div id="ctl"><button id="fechar">Fechar</button><button id="menor">Letra −</button><button id="maior">Letra +</button><button id="volta">Início</button><button id="segue" style="background:#00B8A0">Seguir</button></div></div>
 <footer class="band"><img src="logo.svg" alt="POLVO RH"></footer>
 <script>{
 // Pra incluir um motion novo: gere o vídeo com gerar.js e acrescente o id aqui, o mais novo primeiro.
-const MOTIONS=[{id:'obrigado-e-feliz-2027',titulo:'Obrigado e feliz 2027'},{id:'mapa-da-recolocacao',titulo:'Mapa da Recolocação em 7 dias'}];
+const MOTIONS=[{id:'abertura-ano-novo',titulo:'Abertura do Ano Novo'},{id:'obrigado-e-feliz-2027',titulo:'Obrigado e feliz 2027'},{id:'mapa-da-recolocacao',titulo:'Mapa da Recolocação em 7 dias'}];
 const $=i=>document.getElementById(i),v=$('v'),av=t=>$('aviso').textContent=t,av2=t=>$('aviso2').textContent=t;let blob,vel=1,url,rot;
 const ler=(k,p)=>{try{return localStorage.getItem(k)||p}catch{return p}},gravar=(k,x)=>{try{localStorage.setItem(k,x)}catch{}};
 MOTIONS.forEach(m=>$('motion').add(new Option(m.titulo,m.id)));
 const velocidade=x=>{vel=x;v.defaultPlaybackRate=v.playbackRate=x;document.querySelectorAll('.vel button').forEach(b=>b.setAttribute('aria-pressed',+b.value===x));gravar('tp-vel',x)};
 [.8,.9,1,1.1].forEach(x=>{const b=document.createElement('button');b.value=x;b.textContent=String(x).replace('.',',')+'x';b.onclick=()=>velocidade(x);document.querySelector('.vel').append(b)});
-async function carregar(id){$('abrir').disabled=$('janela').disabled=true;$('abrir').textContent='Carregando roteiro…';av('');blob=null;
+async function carregar(id){$('abrir').disabled=$('gravar').disabled=$('janela').disabled=true;$('abrir').textContent='Carregando roteiro…';av('');blob=null;
  try{const [r,f]=await Promise.all([fetch(`roteiros/${id}.json`),fetch(`videos/${id}.mp4`)]);if(!r.ok||!f.ok)throw 0;const j=await r.json(),b=new Blob([await f.arrayBuffer()],{type:'video/mp4'});if($('motion').value!==id)return;
  blob=b;if(url)URL.revokeObjectURL(url);v.src=url=URL.createObjectURL(b);velocidade(vel);rot=j;
  document.querySelector('#texto div').replaceChildren(...j.falas.map(x=>{const p=document.createElement('p');p.textContent=x.texto;return p}));
- $('abrir').disabled=$('janela').disabled=false;$('abrir').textContent='Ler em tela cheia'}catch{av('Não consegui carregar. Confira a internet e recarregue a página.')}}
-$('motion').onchange=e=>carregar(e.target.value);
+ $('abrir').disabled=$('janela').disabled=false;$('gravar').disabled=!1;$('abrir').textContent='Só ler, sem gravar'}catch{av('Não consegui carregar. Confira a internet e recarregue a página.')}}
+$('motion').onchange=e=>{gravar('tp-motion',e.target.value);gravar('tp-quando',Date.now());carregar(e.target.value)};
 $('janela').onclick=async()=>{av2('');v.currentTime=0;v.playbackRate=vel;const tocar=v.play();
  try{if(v.requestPictureInPicture&&document.pictureInPictureEnabled)await v.requestPictureInPicture();
   else if(v.webkitSupportsPresentationMode?.('picture-in-picture'))v.webkitSetPresentationMode('picture-in-picture');else throw 0;
@@ -71,12 +82,13 @@ const medir=()=>{L.style.setProperty('--f',letra+'px');const ls=[];for(const w o
 const montar=()=>{pal=[];$('rola').replaceChildren(...rot.falas.map(f=>{const p=document.createElement('p'),n=f.texto.length;let k=0;for(const x of f.texto.split(' ')){const s=document.createElement('span');s.textContent=x;p.append(s,' ');pal.push({s,a:f.t+f.d*k/n,b:f.t+f.d*Math.min(1,(k+x.length+1)/n)});k+=x.length+1}return p}));medir()};
 const pintar=()=>{let y=pts[0][1];const n=pts.length;if(t>=pts[n-1][0])y=pts[n-1][1];else for(let i=0;i<n-1;i++)if(t>=pts[i][0]&&t<pts[i+1][0]){y=pts[i][1]+(pts[i+1][1]-pts[i][1])*(t-pts[i][0])/(pts[i+1][0]-pts[i][0]);break}
  $('rola').style.transform=`translateY(${L.clientHeight*.32+12-y}px)`;for(const w of pal)w.s.className=t>w.b?'v':'';$('barra').style.width=100*Math.max(0,Math.min(1,t/rot.duracao))+'%';
- const fim=t>=rot.duracao,c=$('conta');c.style.display=t<0||fim?'flex':'none';c.className=fim?'txt':'';c.textContent=fim?'Pronto! Pode parar o gravador.':Math.ceil(-t)};
+ const fim=t>=rot.duracao,c=$('conta');c.style.display=t<0||fim?'flex':'none';c.className=fim?'txt':'';c.textContent=fim?L.classList.contains('gravando')?'Pronto! Toque em Parar.':'Pronto!':Math.ceil(-t)};
 const passo=g=>{if(!tocando)return;t+=Math.min(.25,(g-ant)/1000)*(t<0?1:vel);ant=g;pintar();t>=rot.duracao?parar():requestAnimationFrame(passo)};
 const acordar=async()=>{try{trava=await navigator.wakeLock.request('screen')}catch{}};
 const tocar=()=>{if(t>=rot.duracao)t=-PRE;tocando=true;L.classList.add('tocando');ant=performance.now();requestAnimationFrame(passo);acordar()},parar=()=>{tocando=false;L.classList.remove('tocando')};
-$('abrir').onclick=()=>{av('');v.pause();L.classList.add('on');document.documentElement.style.overflow='hidden';L.requestFullscreen?.().catch(()=>{});montar();t=-PRE;pintar();tocar()};
-$('fechar').onclick=e=>{e.stopPropagation();parar();L.classList.remove('on');document.documentElement.style.overflow='';if(document.fullscreenElement)document.exitFullscreen();trava?.release?.();trava=null};
+const abrir=()=>{av('');v.pause();L.classList.add('on');document.documentElement.style.overflow='hidden';L.requestFullscreen?.().catch(()=>{});montar();t=-PRE;pintar();tocar()};
+$('abrir').onclick=abrir;
+$('fechar').onclick=e=>{e?.stopPropagation?.();if(rec)return pararRec();parar();L.classList.remove('on');document.documentElement.style.overflow='';if(document.fullscreenElement)document.exitFullscreen();trava?.release?.();trava=null};
 $('ctl').onclick=e=>e.stopPropagation();$('segue').onclick=tocar;$('volta').onclick=()=>{t=-PRE;pintar();tocar()};
 const mudar=d=>{letra=Math.max(26,Math.min(90,letra+d));gravar('tp-letra',letra);medir();pintar()};$('menor').onclick=()=>mudar(-4);$('maior').onclick=()=>mudar(4);
 L.onclick=()=>tocando?parar():tocar();addEventListener('resize',()=>{if(L.classList.contains('on')){medir();pintar()}});
@@ -84,5 +96,48 @@ addEventListener('keydown',e=>{if(!L.classList.contains('on'))return;if(e.key===
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&tocando)parar()});
 $('salvar').hidden=true;
 (async()=>{const d=await window.claude?.use?.('downloads');if(!d)return;$('salvar').hidden=false;$('baixar').onclick=async()=>{if(blob)try{await d.save({filename:`teleprompter-${$('motion').value}.mp4`,data:blob})}catch{av2('O vídeo não foi salvo.')}}})();
-velocidade(+ler('tp-vel',1)||1);carregar(MOTIONS[0].id);
+// gravador: usa o microfone da página; o envio vai pra pasta "Gravações do Teleprompter POLVO" no Drive
+const PASTA='10O08mz_gUnbVr5TKqzH7PZMwLOt30sKT',DRIVE='Google Drive',st=(x,link)=>{$('st').textContent=x;if(link){const a=document.createElement('a');a.href=link;a.target='_blank';a.rel='noopener';a.textContent='Abrir no Drive';$('st').append(' ',a)}};
+let rec=null,fita,audio=null,nome='',ctx,urlA,ini=0,enviado=false,preparando=false;
+const mmss=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+const FORA='O microfone não foi liberado. No aplicativo do Claude ele é bloqueado: abra esta página no Safari ou no Chrome. Se você acabou de permitir, toque em gravar de novo.';
+const carimbo=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}-${z(d.getHours())}h${z(d.getMinutes())}m${z(d.getSeconds())}`};
+const EXT={'audio/mp4':'m4a','audio/x-m4a':'m4a','audio/m4a':'m4a','audio/webm':'webm','audio/ogg':'ogg','audio/mpeg':'mp3','audio/wav':'wav','audio/x-wav':'wav','audio/aac':'aac'};
+const mostrar=(b,n,seg)=>{audio=b;nome=n;enviado=false;if(urlA)URL.revokeObjectURL(urlA);$('ouvir').src=urlA=URL.createObjectURL(b);const mb=b.size/1048576;$('tam').textContent=(seg?mmss(seg)+' de gravação, ':'')+(mb<.1?Math.max(1,Math.round(b.size/1024))+' KB':mb.toFixed(1).replace('.',',')+' MB');
+ $('enviar').disabled=false;$('enviar').textContent='Enviar pro Drive';st('');$('audio').hidden=false;$('audio').scrollIntoView({block:'start'});$('audio').focus({preventScroll:true})};
+const descartar=()=>!audio||enviado||confirma();
+let pediu=0;const confirma=()=>{if(Date.now()-pediu<6000)return true;pediu=Date.now();st('Este áudio ainda não foi enviado. Toque de novo pra trocar por outro.');av('O último áudio ainda não foi enviado. Toque de novo pra gravar por cima.');return false};
+const comecar=async()=>{if(rec||preparando||!descartar())return;av('');$('ouvir').pause();preparando=true;$('gravar').textContent='Abrindo o microfone…';
+ try{if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw 0;
+  fita=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true,channelCount:1}});
+  const m=['audio/mp4;codecs=mp4a.40.2','audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(x=>MediaRecorder.isTypeSupported(x)),p=[],id=$('motion').value;
+  const g=new MediaRecorder(fita,{...(m?{mimeType:m}:{}),audioBitsPerSecond:128000});
+  g.ondataavailable=e=>{if(e.data.size)p.push(e.data)};
+  g.onstop=()=>{const seg=(performance.now()-ini)/1000,tipo=(g.mimeType||m||'audio/mp4').split(';')[0];rec=null;fita.getTracks().forEach(x=>x.stop());ctx?.close?.().catch(()=>{});ctx=null;L.classList.remove('gravando');if(L.classList.contains('on'))$('fechar').onclick();
+   if(p.length)mostrar(new Blob(p,{type:tipo}),`voz-${id}-${carimbo()}.${EXT[tipo]||'m4a'}`,seg);else av('Nada foi gravado. Tente de novo.')};
+  fita.getAudioTracks()[0].onended=()=>pararRec();
+  g.start(1000);rec=g;ini=performance.now();L.classList.add('gravando');abrir();medidor()}
+ catch(e){fita?.getTracks().forEach(x=>x.stop());av(e?.name==='NotFoundError'?'Não encontrei um microfone neste aparelho.':FORA)}
+ finally{preparando=false;$('gravar').textContent='Gravar lendo o roteiro'}};
+const pararRec=()=>{if(rec&&rec.state!=='inactive')rec.stop()};
+const medidor=()=>{let an,d;try{ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume?.();an=ctx.createAnalyser();an.fftSize=1024;ctx.createMediaStreamSource(fita).connect(an);d=new Float32Array(1024)}catch{}
+ const q=()=>{if(!rec)return;$('tempo').textContent=mmss((performance.now()-ini)/1000);if(an){an.getFloatTimeDomainData(d);let s=0;for(const x of d)s+=x*x;const db=10*Math.log10(s/1024+1e-9);$('nivel').firstChild.style.transform=`scaleX(${Math.max(0,Math.min(1,(db+55)/45))})`}requestAnimationFrame(q)};q()};
+$('gravar').onclick=$('denovo').onclick=comecar;$('pararrec').onclick=e=>{e.stopPropagation();pararRec()};$('rec').onclick=e=>e.stopPropagation();
+$('arq').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f||!descartar())return;let x=(f.name.match(/\.([a-z0-9]{2,4})$/i)||[])[1]?.toLowerCase();const t=f.type||({m4a:'audio/mp4',mp3:'audio/mpeg',wav:'audio/wav',aac:'audio/aac',ogg:'audio/ogg',webm:'audio/webm'})[x]||'audio/mp4';mostrar(new Blob([f],{type:t}),`voz-${$('motion').value}-${carimbo()}.${x||EXT[t]||'m4a'}`)};
+const b64=b=>new Promise((ok,no)=>{const f=new FileReader();f.onload=()=>ok(f.result.split(',')[1]);f.onerror=no;f.readAsDataURL(b)});
+const ERRO={needs_reauth:'Reconecte o Google Drive em claude.ai, em Configurações, Conectores.',server_not_connected:'O Google Drive não está conectado. Conecte em claude.ai, em Configurações, Conectores.',selection_required:'Você tem mais de um Google Drive conectado. Escolha qual usar e tente de novo.',not_in_manifest:'O acesso ao Google Drive não foi permitido nesta página.',consent_required:'Permita o acesso ao Google Drive e toque em enviar de novo.',not_granted:'Permita o acesso ao Google Drive e toque em enviar de novo.',approval_required:'Faltou aprovar o envio. Toque em enviar de novo e permita.',blocked_by_policy:'O envio pro Google Drive não está disponível pra esta conta.',rate_limited:'Muitas tentativas seguidas. Espere um minuto e envie de novo.'};
+$('enviar').onclick=async()=>{const b=audio,n=nome;if(!b)return;if(b.size>20*1048576)return st('O áudio passou de 20 MB. Salve no celular e suba direto no Drive.');
+ $('enviar').disabled=true;$('enviar').textContent='Enviando…';st('Se aparecer um pedido de permissão, toque em permitir.');let ok=false;
+ try{const mcp=await window.claude?.use?.('mcp');if(!mcp)throw{code:'fora'};
+  const tipo=b.type.split(';')[0].replace(/^audio\/(x-m4a|m4a)$/,'audio/mp4'),arqs=(await mcp.listTools().catch(()=>({}))).fileArgs;let c;
+  if(arqs)c={$file:{data:b,name:n,type:tipo}};else if(b.size<700*1024)c=await b64(b);else throw{code:'grande'};
+  const res=await mcp.callTool(DRIVE,'create_file',{title:n,parentId:PASTA,contentMimeType:tipo,disableConversionToGoogleType:true,base64Content:c});
+  let p=res.payload;if(typeof p==='string')try{p=JSON.parse(p)}catch{}
+  ok=true;if(audio===b){enviado=true;st('Enviado! Agora é só avisar no chat do Claude.',/^https:\/\//.test(p?.viewUrl||'')?p.viewUrl:'')}}
+ catch(e){if(audio===b)st(e?.code==='fora'?'O envio só funciona com a sua conta do Claude aberta neste navegador.':e?.code==='grande'?'Este aplicativo não envia arquivos deste tamanho. Salve no celular ou abra a página no navegador.':ERRO[e?.code]||'Não consegui confirmar o envio. Confira a pasta no Drive antes de enviar de novo. O áudio continua aqui.')}
+ if(audio===b){$('enviar').disabled=ok;$('enviar').textContent=ok?'Enviado pro Drive':'Enviar pro Drive'}};
+addEventListener('beforeunload',e=>{if(rec||(audio&&!enviado))e.preventDefault()});
+(async()=>{const d=await window.claude?.use?.('downloads');if(!d)return;$('guardar').hidden=false;$('guardar').onclick=async()=>{if(audio)try{await d.save({filename:nome,data:audio});st('Áudio salvo no celular.')}catch{st('O áudio não foi salvo.')}}})();
+(async()=>{const p=await window.claude?.use?.('permissions');if(!p)return;const x=await p.state('microphone').catch(()=>'');if(x==='unavailable'){$('gravar').hidden=true;av('Neste aplicativo o microfone é bloqueado. Pra gravar por aqui, abra a página no Safari ou no Chrome.')}})();
+velocidade(+ler('tp-vel',1)||1);{const m=ler('tp-motion','');if(MOTIONS.some(x=>x.id===m)&&Date.now()-ler('tp-quando',0)<6e5)$('motion').value=m}carregar($('motion').value);
 }</script></body></html>

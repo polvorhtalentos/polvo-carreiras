@@ -1,0 +1,32 @@
+{
+ "id": "abertura-ano-novo",
+ "titulo": "Abertura do Ano Novo",
+ "duracao": 17,
+ "falas": [
+  {
+   "t": 0.4,
+   "d": 2.9,
+   "texto": "Oi, eu sou o Bruno, da POLVO RH."
+  },
+  {
+   "t": 3.7,
+   "d": 2.9,
+   "texto": "Antes do ano virar, eu quero agradecer a você,"
+  },
+  {
+   "t": 6.8,
+   "d": 4.4,
+   "texto": "que confiou no meu trabalho, pediu um conselho ou trouxe uma dúvida."
+  },
+  {
+   "t": 11.5,
+   "d": 3.2,
+   "texto": "Poder ajudar você foi muito gratificante pra mim."
+  },
+  {
+   "t": 15,
+   "d": 1.4,
+   "texto": "Muito obrigado."
+  }
+ ]
+}
