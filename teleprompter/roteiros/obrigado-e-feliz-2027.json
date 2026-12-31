@@ -1,0 +1,42 @@
+{
+ "id": "obrigado-e-feliz-2027",
+ "titulo": "Obrigado e feliz 2027",
+ "duracao": 28,
+ "falas": [
+  {
+   "t": 0.4,
+   "d": 3.2,
+   "texto": "Antes do ano virar, eu quero agradecer."
+  },
+  {
+   "t": 4.4,
+   "d": 3.4,
+   "texto": "A quem buscou uma vaga, e não desistiu."
+  },
+  {
+   "t": 8.5,
+   "d": 2.8,
+   "texto": "A quem lidera ouvindo gente."
+  },
+  {
+   "t": 12.5,
+   "d": 3.4,
+   "texto": "A quem abriu uma porta: indicou, respondeu, acreditou."
+  },
+  {
+   "t": 16.5,
+   "d": 2.4,
+   "texto": "Agora é hora de virar a página."
+  },
+  {
+   "t": 19.8,
+   "d": 3.9,
+   "texto": "Que 2027 traga mais respostas, mais escuta e mais portas abertas."
+  },
+  {
+   "t": 24.5,
+   "d": 2.6,
+   "texto": "Obrigado por tudo. Feliz 2027!"
+  }
+ ]
+}
