@@ -59,7 +59,7 @@ footer img{height:22px;display:block}
 <footer class="band"><img src="logo.svg" alt="POLVO RH"></footer>
 <script>{
 // Pra incluir um motion novo: gere o vídeo com gerar.js e acrescente o id aqui, o mais novo primeiro.
-const MOTIONS=[{id:'abertura-ano-novo',titulo:'Abertura do Ano Novo'},{id:'obrigado-e-feliz-2027',titulo:'Obrigado e feliz 2027'},{id:'mapa-da-recolocacao',titulo:'Mapa da Recolocação em 7 dias'}];
+const MOTIONS=[{id:'planeje-2027-em-5-passos',titulo:'Planeje 2027 em 5 passos'},{id:'abertura-ano-novo',titulo:'Abertura do Ano Novo'},{id:'obrigado-e-feliz-2027',titulo:'Obrigado e feliz 2027'},{id:'mapa-da-recolocacao',titulo:'Mapa da Recolocação em 7 dias'}];
 const $=i=>document.getElementById(i),v=$('v'),av=t=>$('aviso').textContent=t,av2=t=>$('aviso2').textContent=t;let blob,vel=1,url,rot;
 const ler=(k,p)=>{try{return localStorage.getItem(k)||p}catch{return p}},gravar=(k,x)=>{try{localStorage.setItem(k,x)}catch{}};
 MOTIONS.forEach(m=>$('motion').add(new Option(m.titulo,m.id)));
