@@ -5,6 +5,7 @@ Reels para agendamento no Instagram.
 - [Vídeos](https://github.com/polvorhtalentos/polvo-carreiras/tree/midias/videos)
 - [Capas](https://github.com/polvorhtalentos/polvo-carreiras/tree/midias/capas)
 - [Legendas](https://github.com/polvorhtalentos/polvo-carreiras/tree/midias/legendas)
+- [Kits](https://github.com/polvorhtalentos/polvo-carreiras/tree/midias/kits): vídeo, capa e legenda de cada publicação na mesma página
 - [Agenda completa](https://raw.githubusercontent.com/polvorhtalentos/polvo-carreiras/midias/agenda.json)
 
 | Nº | Título | Data sugerida | Vídeo | Capa | Legenda |
